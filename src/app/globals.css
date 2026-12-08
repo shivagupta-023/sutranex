@@ -5,11 +5,16 @@
   --color-paper: #f5f4f0;
   --color-acid: #ddfc5d;
   --color-muted: #a1a1aa;
-  --font-sans: var(--font-geist), Arial, sans-serif;
+  --font-sans: var(--font-geist-sans, Arial), sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body { background: #08080a; color: #f5f4f0; }
 ::selection { background: #ddfc5d; color: #08080a; }
 :focus-visible { outline: 2px solid #8b78ff; outline-offset: 5px; }
@@ -35,9 +40,29 @@ body { background: #08080a; color: #f5f4f0; }
 @keyframes float-mark { to { transform: translateY(-12px) rotate(14deg); } }
 @keyframes contact-light { to { transform: translate(10%, -10%) scale(1.2); } }
 
+.inquiry-dialog {
+  top: calc(var(--inquiry-viewport-top, 0px) + var(--inquiry-viewport-height, 100dvh) / 2);
+  bottom: auto;
+  max-height: calc(var(--inquiry-viewport-height, 100dvh) - 1.5rem);
+  margin-block: 0;
+  translate: 0 -50%;
+}
+
+.inquiry-dialog[data-closing] { animation: inquiry-exit 190ms ease-in both; }
+.inquiry-dialog[data-closing]::backdrop { animation: inquiry-backdrop-exit 190ms ease-in both; }
+
 @keyframes inquiry-enter {
   from { opacity: 0; transform: translateY(.75rem) scale(.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes inquiry-exit {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(.55rem) scale(.99); }
+}
+
+@keyframes inquiry-backdrop-exit {
+  to { opacity: 0; }
 }
 
 @property --brand-trace-time {
