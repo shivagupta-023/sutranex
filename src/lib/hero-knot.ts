@@ -1,0 +1,168 @@
+import {
+  Mesh, OrthographicCamera, Scene, ShaderMaterial, TorusKnotGeometry, WebGLRenderer,
+} from "three";
+
+const vertexShader = `
+  uniform float elapsed;
+  varying vec3 surfaceNormal;
+  varying vec3 surfacePosition;
+  varying vec2 knotUv;
+
+  void main() {
+    const float turn = 6.28318530718;
+    float u = uv.x * turn + 0.523599;
+    float v = uv.y * turn;
+    float width = 1.16 + 0.55 * cos(3.0 * u);
+    float widthSlope = -1.65 * sin(3.0 * u);
+    vec3 radial = vec3(cos(2.0 * u), sin(2.0 * u), 0.0);
+    vec3 azimuth = vec3(-radial.y, radial.x, 0.0);
+    vec3 center = width * radial + vec3(0.0, 0.0, 0.55 * sin(3.0 * u));
+    vec3 tangent = normalize(widthSlope * radial + 2.0 * width * azimuth + vec3(0.0, 0.0, 1.65 * cos(3.0 * u)));
+    vec3 side = normalize(radial - dot(radial, tangent) * tangent);
+    vec3 binormal = cross(side, tangent);
+    vec3 profile = side * cos(v) + binormal * sin(v);
+    vec3 profileTangent = -side * sin(v) + binormal * cos(v);
+
+    // Integer windings join exactly across both UV seams.
+    float phase = 24.0 * v + 6.0 * u - 4.2 * elapsed;
+    float radius = 0.425 + 0.013 * cos(phase);
+    float slope = -0.312 * sin(phase);
+    vec3 normal = normalize(radius * profile - slope * profileTangent);
+    vec4 viewPosition = modelViewMatrix * vec4(center + radius * profile, 1.0);
+    surfaceNormal = normalMatrix * normal;
+    surfacePosition = viewPosition.xyz;
+    knotUv = uv;
+    gl_Position = projectionMatrix * viewPosition;
+  }
+`;
+
+const fragmentShader = `
+  uniform float elapsed;
+  varying vec3 surfaceNormal;
+  varying vec3 surfacePosition;
+  varying vec2 knotUv;
+
+  void main() {
+    vec3 n = normalize(surfaceNormal);
+    vec3 reflected = reflect(vec3(0.0, 0.0, -1.0), n);
+    vec3 key = normalize(vec3(-0.48, 0.74, 0.66));
+    vec3 fill = normalize(vec3(0.74, -0.40, 0.59));
+    vec3 rim = normalize(vec3(-0.81, -0.30, -0.20));
+    float keyLight = max(dot(n, key), 0.0);
+    float fillLight = max(dot(n, fill), 0.0);
+    float broad = pow(max(dot(reflected, key), 0.0), 7.0);
+    float strip = pow(max(dot(reflected, key), 0.0), 62.0);
+    float blueStrip = pow(max(dot(reflected, fill), 0.0), 26.0);
+    float edge = pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0);
+    float colorMix = smoothstep(-1.6, 1.5, surfacePosition.x - 0.45 * surfacePosition.y);
+    vec3 violet = vec3(0.41, 0.18, 0.86);
+    vec3 cobalt = vec3(0.065, 0.19, 0.95);
+    vec3 tint = mix(violet, cobalt, colorMix);
+    float current = 0.5 + 0.5 * cos(knotUv.x * 18.8495559 - elapsed * 1.2);
+    vec3 color = tint * (0.10 + 0.28 * keyLight + 0.22 * fillLight + 0.08 * current);
+    color += broad * mix(vec3(0.38, 0.24, 0.70), vec3(0.13, 0.22, 0.72), colorMix);
+    color += strip * vec3(0.96, 0.82, 1.0);
+    color += blueStrip * vec3(0.10, 0.35, 0.88);
+    color += edge * max(dot(n, rim), 0.0) * vec3(0.21, 0.10, 0.42);
+    gl_FragColor = vec4(color, 1.0);
+  }
+`;
+
+export function mountHeroKnot(canvas: HTMLCanvasElement, motion: MediaQueryList) {
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  if (!context) return;
+
+  const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
+  const scene = new Scene();
+  const camera = new OrthographicCamera(-2.51, 2.51, 2.51, -2.51, 0.1, 20);
+  camera.position.z = 6;
+
+  // The knot geometry supplies the indexed UV grid. The vertex shader shapes its surface.
+  const geometry = new TorusKnotGeometry(1, 0.3, 240, 144);
+  const elapsed = { value: 0 };
+  const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { elapsed } });
+  const knot = new Mesh(geometry, material);
+  knot.frustumCulled = false;
+  knot.position.y = -0.02;
+  scene.add(knot);
+
+  let visible = true;
+  let available = true;
+  let frame = 0;
+  let previous: number | undefined;
+
+  function draw() {
+    knot.rotation.set(
+      0.055 * Math.sin(elapsed.value * 0.36),
+      0.055 * Math.sin(elapsed.value * 0.29),
+      -Math.PI / 6,
+    );
+    renderer.render(scene, camera);
+  }
+
+  function tick(now: number) {
+    // Keep the same phase across visibility changes and limit catch-up after a long frame.
+    if (previous !== undefined) elapsed.value += Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    if (available && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick);
+  }
+
+  function resize() {
+    if (!available) return;
+    const { clientWidth, clientHeight } = canvas;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.65));
+    renderer.setSize(clientWidth, clientHeight, false);
+    draw();
+  }
+
+  function loseContext(event: Event) {
+    event.preventDefault();
+    available = false;
+    delete canvas.dataset.ready;
+    sync();
+  }
+
+  function restoreContext() {
+    available = true;
+    resize();
+    canvas.dataset.ready = "true";
+    sync();
+  }
+
+  const size = new ResizeObserver(resize);
+  const intersection = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+
+  resize();
+  canvas.dataset.ready = "true";
+  size.observe(canvas);
+  intersection.observe(canvas);
+  canvas.addEventListener("webglcontextlost", loseContext);
+  canvas.addEventListener("webglcontextrestored", restoreContext);
+  document.addEventListener("visibilitychange", sync);
+  motion.addEventListener("change", sync);
+  sync();
+
+  return () => {
+    cancelAnimationFrame(frame);
+    size.disconnect();
+    intersection.disconnect();
+    canvas.removeEventListener("webglcontextlost", loseContext);
+    canvas.removeEventListener("webglcontextrestored", restoreContext);
+    document.removeEventListener("visibilitychange", sync);
+    motion.removeEventListener("change", sync);
+    delete canvas.dataset.ready;
+    geometry.dispose();
+    material.dispose();
+    renderer.dispose();
+  };
+}
