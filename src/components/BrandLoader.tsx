@@ -50,7 +50,7 @@ export function BrandLoader() {
           viewBox="0 0 48 48"
           fill="none"
           stroke="currentColor"
-          strokeWidth="3.8"
+          strokeWidth="4.25"
           strokeLinecap="round"
           strokeLinejoin="round"
           className="size-[clamp(4rem,13vw,6rem)] text-acid"

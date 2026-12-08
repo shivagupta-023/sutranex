@@ -25,10 +25,12 @@ function InquiryForm({
   options,
   inquiry,
   update,
+  compact = false,
 }: {
   options: InquiryOptions;
   inquiry: Inquiry;
   update: (field: keyof Inquiry, value: string) => void;
+  compact?: boolean;
 }) {
   const [prepared, setPrepared] = useState("");
   const [status, setStatus] = useState("");
@@ -82,21 +84,21 @@ function InquiryForm({
   }
 
   return (
-    <form method="post" onSubmit={submit} onChange={clearDraft} className="grid min-w-0 gap-3.5">
-      <div className="grid min-w-0 gap-3.5 sm:grid-cols-2">
-        <label className="min-w-0 text-sm font-medium">
+    <form data-compact-inquiry={compact || undefined} method="post" onSubmit={submit} onChange={clearDraft} className={`grid min-w-0 ${compact ? "gap-2.5 sm:gap-3.5" : "gap-3.5"}`}>
+      <div data-inquiry-fields="" className={`grid min-w-0 ${compact ? "grid-cols-2 gap-x-2 gap-y-2.5 sm:gap-3.5" : "gap-3.5 sm:grid-cols-2"}`}>
+        <label className="flex min-w-0 flex-col justify-end text-sm font-medium">
           Name
           <input className={fieldStyle} name="name" autoComplete="name" placeholder="Your name" maxLength={80} required value={inquiry.name} onChange={(event) => update("name", event.target.value)} />
         </label>
-        <label className="min-w-0 text-sm font-medium">
-          Company name <span className="font-normal text-white/60">(optional)</span>
+        <label className="flex min-w-0 flex-col justify-end text-sm font-medium">
+          <span>Company name <span className="text-xs font-normal text-white/60">(optional)</span></span>
           <input className={fieldStyle} name="company" autoComplete="organization" placeholder="Your company" maxLength={120} value={inquiry.company} onChange={(event) => update("company", event.target.value)} />
         </label>
-        <label className="min-w-0 text-sm font-medium">
+        <label className="flex min-w-0 flex-col justify-end text-sm font-medium">
           Phone number
           <input className={fieldStyle} name="phone" type="tel" autoComplete="tel" placeholder="Your phone number" maxLength={32} required value={inquiry.phone} onChange={(event) => update("phone", event.target.value)} />
         </label>
-        <label className="min-w-0 text-sm font-medium">
+        <label className="flex min-w-0 flex-col justify-end text-sm font-medium">
           Email
           <input className={fieldStyle} name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required value={inquiry.email} onChange={(event) => update("email", event.target.value)} />
         </label>
@@ -108,7 +110,7 @@ function InquiryForm({
       />
       <label className="min-w-0 text-sm font-medium">
         Project details
-        <textarea className={`${fieldStyle} block min-h-22 resize-y`} name="details" rows={3} maxLength={900} placeholder="What would you like to build?" required value={inquiry.details} onChange={(event) => update("details", event.target.value)} />
+        <textarea className={`${fieldStyle} block resize-y ${compact ? "h-16 min-h-14 sm:h-22" : "min-h-22"}`} name="details" rows={compact ? 2 : 3} maxLength={900} placeholder="What would you like to build?" required value={inquiry.details} onChange={(event) => update("details", event.target.value)} />
       </label>
       <button type="submit" className="mt-1 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-acid px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white">
         {method === "email" ? "Continue to email" : method === "whatsapp" ? "Continue on WhatsApp" : "Prepare inquiry"}
@@ -202,7 +204,7 @@ export function ProjectInquiry(options: InquiryOptions) {
     const timer = window.setTimeout(() => {
       elapsed = true;
       showWhenReady();
-    }, Math.max(0, 6000 - elapsedSinceEntry));
+    }, Math.max(0, 30_000 - elapsedSinceEntry));
     document.addEventListener("visibilitychange", showWhenReady);
     viewport?.addEventListener("resize", updateDialogViewport);
     viewport?.addEventListener("scroll", updateDialogViewport);
@@ -243,12 +245,12 @@ export function ProjectInquiry(options: InquiryOptions) {
         }}
         className={`${glassSurface} inquiry-dialog fixed inset-x-0 mx-auto w-[calc(100%-1.5rem)] max-w-[31rem] overflow-y-auto overscroll-contain rounded-[1.75rem] p-0 text-paper sm:w-[calc(100%-2rem)] sm:rounded-[2rem] open:animate-[inquiry-enter_260ms_cubic-bezier(.2,.7,.2,1)_both] motion-reduce:animate-none backdrop:bg-black/15`}
       >
-        <div className="relative p-4 min-[375px]:p-5 sm:p-7">
+        <div className="inquiry-popup-content relative p-4 min-[375px]:p-5 sm:p-7">
           <button type="button" aria-label="Close project inquiry" onClick={() => closeInquiry(modal.current)} className="absolute top-4 right-4 grid size-11 cursor-pointer place-items-center rounded-full border border-white/20 bg-white/10 transition-colors hover:bg-white/20" autoFocus>
             <X aria-hidden="true" className="size-5" />
           </button>
-          <h2 id="inquiry-popup-title" className="mt-1 mb-5 max-w-[15ch] pr-4 text-[clamp(1.55rem,5.4vw,2rem)] leading-tight font-semibold tracking-[-.045em]">Tell us about your project.</h2>
-          <InquiryForm options={options} inquiry={inquiry} update={update} />
+          <h2 id="inquiry-popup-title" className="mt-1 mb-3 max-w-[17ch] pr-3 text-[clamp(1.25rem,5vw,2rem)] sm:mb-5 sm:max-w-[15ch] leading-tight font-semibold tracking-[-.045em]">Tell us about your project.</h2>
+          <InquiryForm options={options} inquiry={inquiry} update={update} compact />
         </div>
       </dialog>
     </>

@@ -48,6 +48,21 @@ body { background: #08080a; color: #f5f4f0; }
   translate: 0 -50%;
 }
 
+@media (max-width: 639px) and (max-height: 540px) {
+  .inquiry-popup-content { padding: .75rem; }
+  .inquiry-popup-content h2 { margin-block: .125rem .5rem; font-size: 1.125rem; }
+  [data-compact-inquiry], [data-compact-inquiry] [data-inquiry-fields] { row-gap: .375rem; }
+  [data-compact-inquiry] label,
+  [data-compact-inquiry] p[id$="-label"] { font-size: .75rem; line-height: 1rem; }
+  [data-compact-inquiry] input,
+  [data-compact-inquiry] button[aria-expanded],
+  [data-compact-inquiry] textarea[name="details"] {
+    margin-top: .25rem;
+    padding-block: .5rem;
+  }
+  [data-compact-inquiry] textarea[name="details"] { height: 3.5rem; }
+}
+
 .inquiry-dialog[data-closing] { animation: inquiry-exit 190ms ease-in both; }
 .inquiry-dialog[data-closing]::backdrop { animation: inquiry-backdrop-exit 190ms ease-in both; }
 
