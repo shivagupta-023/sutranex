@@ -1,11 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { InquiryServicePicker } from "./InquiryServicePicker";
 
 type Inquiry = { name: string; company: string; phone: string; email: string; service: string; details: string };
-type InquiryOptions = { email?: string; whatsapp?: string; services: readonly string[] };
+type InquiryChoice = { id: string; title: string };
+type InquiryOptions = { email?: string; whatsapp?: string; services: readonly InquiryChoice[]; packages: readonly InquiryChoice[] };
+
+function selectedTopic(params: Pick<URLSearchParams, "get">, options: InquiryOptions) {
+  const plan = options.packages.find(({ id }) => id === params.get("package"));
+  const service = options.services.find(({ id }) => id === params.get("service"));
+  return plan ? { label: "Package", title: plan.title } : service ? { label: "Service", title: service.title } : undefined;
+}
+
+function InquiryTopic({ options }: { options: InquiryOptions }) {
+  const topic = selectedTopic(useSearchParams(), options);
+  if (!topic) return null;
+
+  return (
+    <p className="w-fit rounded-full border border-white/20 bg-ink/25 px-3 py-1.5 text-xs text-paper/85">
+      {topic.label}: <span className="font-semibold text-white">{topic.title}</span>
+    </p>
+  );
+}
 
 const initialInquiry: Inquiry = { name: "", company: "", phone: "", email: "", service: "", details: "" };
 const fieldStyle = "mt-1.5 w-full min-w-0 min-h-11 rounded-xl border border-white/15 bg-ink/25 px-3.5 py-2.5 text-base text-white placeholder:text-white/50 outline-none transition-colors focus-visible:border-acid focus-visible:outline-none lg:text-sm";
@@ -48,12 +67,15 @@ function InquiryForm({
     }
 
     const subject = "SutraNex project inquiry";
+    const topic = selectedTopic(new URLSearchParams(window.location.search), options);
+    const service = inquiry.service || (topic?.label === "Service" ? topic.title : "");
     const message = [
       `Name: ${name}`,
       ...(company ? [`Company: ${company}`] : []),
       `Phone: ${phone}`,
       `Email: ${inquiry.email.trim()}`,
-      ...(inquiry.service ? [`Service: ${inquiry.service}`] : []),
+      ...(topic?.label === "Package" ? [`Package: ${topic.title}`] : []),
+      ...(service ? [`Service: ${service}`] : []),
       "",
       details,
     ].join("\n");
@@ -85,6 +107,7 @@ function InquiryForm({
 
   return (
     <form data-compact-inquiry={compact || undefined} method="post" onSubmit={submit} onChange={clearDraft} className={`grid min-w-0 ${compact ? "gap-2.5 sm:gap-3.5" : "gap-3.5"}`}>
+      {!compact && <Suspense fallback={null}><InquiryTopic options={options} /></Suspense>}
       <div data-inquiry-fields="" className={`grid min-w-0 ${compact ? "grid-cols-2 gap-x-2 gap-y-2.5 sm:gap-3.5" : "gap-3.5 sm:grid-cols-2"}`}>
         <label className="flex min-w-0 flex-col justify-end text-sm font-medium">
           Name
@@ -104,7 +127,7 @@ function InquiryForm({
         </label>
       </div>
       <InquiryServicePicker
-        services={options.services}
+        services={options.services.map(({ title }) => title)}
         value={inquiry.service}
         onSelect={(value) => { update("service", value); clearDraft(); }}
       />
@@ -181,7 +204,7 @@ export function ProjectInquiry(options: InquiryOptions) {
 
     function showWhenReady() {
       if (!elapsed || !modal.current || shownInDocument || document.hidden) return;
-      if (started.current || inline.current?.contains(document.activeElement)) return;
+      if (started.current || window.location.hash === "#project-inquiry" || inline.current?.contains(document.activeElement)) return;
 
       intro = document.querySelector("[data-brand-intro]");
       if (intro && getComputedStyle(intro).display !== "none" && getComputedStyle(intro).visibility !== "hidden") {

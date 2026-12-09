@@ -78,7 +78,8 @@ export function mountHeroKnot(canvas: HTMLCanvasElement, motion: MediaQueryList)
   camera.position.z = 6;
 
   // The knot geometry supplies the indexed UV grid. The vertex shader shapes its surface.
-  const geometry = new TorusKnotGeometry(1, 0.3, 240, 144);
+  const compact = window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+  const geometry = new TorusKnotGeometry(1, 0.3, compact ? 160 : 240, compact ? 112 : 144);
   const elapsed = { value: 0 };
   const material = new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { elapsed } });
   const knot = new Mesh(geometry, material);
@@ -117,7 +118,7 @@ export function mountHeroKnot(canvas: HTMLCanvasElement, motion: MediaQueryList)
   function resize() {
     if (!available) return;
     const { clientWidth, clientHeight } = canvas;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.65));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, compact ? 1.4 : 1.65));
     renderer.setSize(clientWidth, clientHeight, false);
     draw();
   }

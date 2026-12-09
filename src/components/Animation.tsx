@@ -10,11 +10,17 @@ export function Animation() {
     const motion = gsap.matchMedia();
 
     motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const heroLines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
+      const heroParts = gsap.utils.toArray<HTMLElement>("[data-hero-enter]");
       const intro = document.querySelector<HTMLElement>("[data-brand-intro]");
       const waitingForIntro = !!intro && !intro.hasAttribute("data-revealing") && getComputedStyle(intro).visibility !== "hidden";
-      const hero = gsap.timeline({ paused: waitingForIntro })
-        .from("[data-hero-line]", { yPercent: 104, duration: .95, stagger: .085, ease: "power4.out" }, 0)
-        .from("[data-hero-enter]", { y: 16, opacity: 0, duration: .8, stagger: .12, ease: "power2.out" }, 0);
+      const hero = gsap.timeline({ paused: waitingForIntro });
+      if (heroLines.length) {
+        hero.from(heroLines, { yPercent: 104, duration: .95, stagger: .085, ease: "power4.out" }, 0);
+      }
+      if (heroParts.length) {
+        hero.from(heroParts, { y: 18, opacity: 0, duration: .75, stagger: .085, ease: "power3.out" }, 0);
+      }
       const revealHero = () => { hero.play(); };
       if (waitingForIntro) window.addEventListener("sutranex:hero-reveal", revealHero, { once: true });
 
@@ -30,10 +36,23 @@ export function Animation() {
         });
       });
 
-      gsap.fromTo("[data-process-line]", { scaleX: 0 }, {
-        scaleX: 1, ease: "none",
-        scrollTrigger: { trigger: "#process", start: "top 75%", end: "center 50%", scrub: true },
+      document.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>("[data-reveal-item]");
+        if (!items.length) return;
+        gsap.from(items, {
+          y: 20, opacity: 0, duration: .65, stagger: .075, ease: "power3.out",
+          clearProps: "opacity,transform",
+          scrollTrigger: { trigger: group, start: "top 90%", once: true },
+        });
       });
+
+      const processLine = document.querySelector("[data-process-line]");
+      if (processLine) {
+        gsap.fromTo(processLine, { scaleX: 0 }, {
+          scaleX: 1, ease: "none",
+          scrollTrigger: { trigger: "#process", start: "top 75%", end: "center 50%", scrub: true },
+        });
+      }
 
       return () => window.removeEventListener("sutranex:hero-reveal", revealHero);
     });
@@ -55,7 +74,18 @@ export function Animation() {
           element.removeEventListener("pointerleave", reset);
         };
       });
-      return () => cleanup.forEach((remove) => remove());
+      const moveSpotlight = (event: PointerEvent) => {
+        const card = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-service-spotlight]") : null;
+        if (!card) return;
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
+        card.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+      };
+      document.addEventListener("pointermove", moveSpotlight, { passive: true });
+      return () => {
+        cleanup.forEach((remove) => remove());
+        document.removeEventListener("pointermove", moveSpotlight);
+      };
     });
 
     return () => motion.revert();

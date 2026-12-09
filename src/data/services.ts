@@ -1,11 +1,248 @@
-import { Code2, Globe2, MapPin, Megaphone, Search, ShoppingBag, Zap } from "lucide-react";
+import {
+  Blocks, Box, Cloud, Layers3, MessageSquareQuote, PanelsTopLeft, Search,
+  ShoppingBag, Sparkles, Target, UsersRound, Workflow, type LucideIcon,
+} from "lucide-react";
 
-export const services = [
-  { id: "website-development", title: "Website Development", icon: Globe2, description: "Distinctive, responsive websites that make it easy for people to understand your business and take the next step.", detail: "Marketing websites, landing pages, content management, and responsive design." },
-  { id: "custom-web-development", title: "Custom Web Development", icon: Code2, description: "Web applications and business tools shaped around how your team actually works.", detail: "Dashboards, integrations, web applications, and internal tools." },
-  { id: "ecommerce-development", title: "E-commerce Development", icon: ShoppingBag, description: "Online stores designed to make discovery, product decisions, and checkout feel effortless.", detail: "Storefronts, product catalogs, checkout flows, and payment integrations." },
-  { id: "seo", title: "Search Engine Optimization", icon: Search, description: "Technical and on-page improvements that help search engines find and understand your content.", detail: "Technical audits, site structure, on-page SEO, and search measurement." },
-  { id: "local-seo", title: "Local SEO", icon: MapPin, description: "Build a stronger presence in the places where nearby customers search for your services.", detail: "Business profile optimization, local listings, and location pages." },
-  { id: "digital-marketing", title: "Digital Marketing", icon: Megaphone, description: "Bring your message, channels, and landing pages together around clear business goals.", detail: "Campaign planning, landing page strategy, and performance tracking." },
-  { id: "performance-optimization", title: "Performance Optimization", icon: Zap, description: "Make your site load faster and feel more responsive on the devices your customers use.", detail: "Core Web Vitals audits, image optimization, and front-end performance tuning." },
+export const serviceGroups = [
+  { id: "web", title: "Web & commerce", description: "Websites, online stores, and interactive experiences." },
+  { id: "software", title: "Business software", description: "Applications that connect teams, data, and workflows." },
+  { id: "growth", title: "Marketing & search", description: "Paid campaigns and visibility in search and AI answers." },
+] as const;
+
+export type ServiceGroup = (typeof serviceGroups)[number]["id"];
+export type Answer = readonly [question: string, answer: string];
+
+export type Service = {
+  id: string;
+  group: ServiceGroup;
+  title: string;
+  icon: LucideIcon;
+  description: string;
+  summary: string;
+  bestFor: string;
+  deliverables: readonly (readonly [title: string, description: string])[];
+  answers: readonly Answer[];
+};
+
+export const services: readonly Service[] = [
+  {
+    id: "website-development",
+    group: "web",
+    title: "Web Design & Development",
+    icon: PanelsTopLeft,
+    description: "Custom, responsive websites built to turn visits into inquiries.",
+    summary: "SutraNex designs and develops responsive business websites that explain your offer and make it easy for visitors to get in touch. We plan the pages and content around what customers need to know, then build and test the site across devices.",
+    bestFor: "Service businesses, established brands, and teams replacing a dated website.",
+    deliverables: [
+      ["Page structure", "Map your main pages, navigation, and contact paths around the questions customers ask."],
+      ["Design and development", "Create a visual system and build the responsive pages, forms, and integrations in scope."],
+      ["Launch checks", "Verify key journeys, mobile layouts, metadata, and page performance before release."],
+    ],
+    answers: [
+      ["Can SutraNex redesign an existing website?", "Yes. We review the current site, identify pages and content worth keeping, and plan redirects where URLs change."],
+      ["Do I need a CMS for a business website?", "A CMS is useful when your team needs to update pages or publish regularly. A simpler site can make sense when the content changes infrequently."],
+    ],
+  },
+  {
+    id: "3d-websites",
+    group: "web",
+    title: "3D Websites",
+    icon: Box,
+    description: "Interactive 3D scenes, product views, and scroll-led storytelling.",
+    summary: "A 3D website uses real-time graphics or rendered media to help people explore a product, space, or brand. SutraNex designs the interaction around what visitors need to see, with mobile and reduced-motion alternatives planned alongside it.",
+    bestFor: "Product launches, portfolios, and brands that need to demonstrate form, material, or interaction.",
+    deliverables: [
+      ["Interaction design", "Storyboard what the visitor can rotate, reveal, or control and where the experience should guide them."],
+      ["Optimized 3D scenes", "Prepare models, textures, and lighting for browser rendering with a budget for download and GPU cost."],
+      ["Accessible alternatives", "Use a poster or lighter presentation where real-time 3D is unavailable, with text and essential actions kept accessible."],
+    ],
+    answers: [
+      ["Does a 3D website work on phones?", "Yes, when the scene is designed for touch and mobile hardware. We adapt scene complexity and use a lighter alternative where appropriate."],
+      ["What 3D assets should I provide?", "A product model is useful if you have one. Reference photos, dimensions, and material details help us scope the work when a model still needs to be made."],
+    ],
+  },
+  {
+    id: "ecommerce-development",
+    group: "web",
+    title: "E-commerce Development",
+    icon: ShoppingBag,
+    description: "Storefronts with clear catalogs, product pages, and checkout flows.",
+    summary: "SutraNex builds online stores around how customers find products, compare options, and complete checkout. We scope the storefront alongside the catalog, payment, shipping, and inventory requirements that affect day-to-day operations.",
+    bestFor: "Brands launching a first store and merchants improving an existing buying journey.",
+    deliverables: [
+      ["Storefront and catalog", "Plan categories, product pages, variants, and the content customers need to make a decision."],
+      ["Checkout configuration", "Connect the agreed payment and shipping options and test the purchase flow on desktop and mobile."],
+      ["Store handover", "Document how the team will manage products, orders, and routine store updates."],
+    ],
+    answers: [
+      ["Can I launch a small store first?", "Yes. The Content & Commerce package supports a starter store. Confirm the catalog, payment and shipping requirements with us before choosing a scope."],
+      ["Can you move my existing catalog?", "Catalog migration can be included. We review the source data, product variants, images, and URL changes to estimate the work."],
+    ],
+  },
+  {
+    id: "wordpress",
+    group: "web",
+    title: "WordPress Development",
+    icon: Blocks,
+    description: "Editable WordPress websites with tailored layouts and publishing workflows.",
+    summary: "SutraNex builds WordPress websites so teams can maintain pages and publish content using familiar editing tools. We match the theme, editor, and plugins to the project and plan for updates, backups, and performance.",
+    bestFor: "Content-led sites, service businesses, and teams that already work in WordPress.",
+    deliverables: [
+      ["Themes and reusable blocks", "Build layouts and reusable sections that keep new pages consistent with the design."],
+      ["Content migration", "Map content, redirects, and media before moving material from an existing site where in scope."],
+      ["Maintenance handover", "Show editors how to publish safely and document the site's dependencies and update routine."],
+    ],
+    answers: [
+      ["Can my team edit the site without code?", "Yes. We set up editable content and reusable sections for common changes. Custom functionality may still need a developer."],
+      ["Can you keep my current WordPress content?", "Usually. We audit the current theme, plugins, and content first to determine what can move cleanly and what needs rebuilding."],
+    ],
+  },
+  {
+    id: "saas-development",
+    group: "software",
+    title: "SaaS Development",
+    icon: Cloud,
+    description: "Subscription-ready web apps, dashboards, and product workflows.",
+    summary: "SutraNex builds software-as-a-service products that customers can use in a browser. We start with the core workflow and scope account management, permissions, data and subscriptions around how the product will operate.",
+    bestFor: "Founders bringing a product to market and teams extending an existing SaaS platform.",
+    deliverables: [
+      ["Product scope", "Translate the core user journey into a buildable release with clear acceptance criteria."],
+      ["Application development", "Build the agreed screens, APIs, account flows, and integrations with maintainable code."],
+      ["Release setup", "Plan deployment, environment configuration, and operational handover for the application."],
+    ],
+    answers: [
+      ["Can you build a SaaS MVP first?", "Yes. We identify the smallest complete workflow customers can use, then scope the features needed to release it and learn from it."],
+      ["Can SaaS billing be included?", "Billing integrations can be scoped. The design depends on the provider, billing model, account structure, and access rules you need."],
+    ],
+  },
+  {
+    id: "crm-development",
+    group: "software",
+    title: "CRM Development",
+    icon: UsersRound,
+    description: "Lead management, sales pipelines, and customer records in one place.",
+    summary: "A customer relationship management system connects leads, contacts, and follow-up activity. SutraNex builds CRM workflows around how your team qualifies inquiries, tracks opportunities, and manages customer information.",
+    bestFor: "Sales teams coordinating leads and follow-ups across spreadsheets or disconnected tools.",
+    deliverables: [
+      ["Data model and pipeline", "Define the records, sales stages, owners, and information needed at each step."],
+      ["Intake and follow-up", "Connect agreed lead sources, assignment rules, and reminders to reduce manual handoffs."],
+      ["Permissions and reporting", "Define who can access or edit records and which pipeline views the team needs."],
+    ],
+    answers: [
+      ["Can leads from our website enter the CRM?", "Yes, if the form and CRM integration are in scope. We agree where leads should go, how they are assigned, and how duplicates are handled."],
+      ["When is a custom CRM worthwhile?", "A custom CRM is worth considering when existing tools cannot support a critical workflow or integration. Start by identifying what needs to change and what already works."],
+    ],
+  },
+  {
+    id: "erp-development",
+    group: "software",
+    title: "ERP Development",
+    icon: Workflow,
+    description: "Operations software for inventory, approvals, reporting, and handoffs.",
+    summary: "Enterprise resource planning software connects operational processes and their data. SutraNex scopes ERP modules around specific workflows such as inventory, orders, and approvals, with attention to data ownership and reporting.",
+    bestFor: "Businesses consolidating operational data or replacing manual handoffs between teams.",
+    deliverables: [
+      ["Workflow mapping", "Document how orders, inventory, or approvals move today and where information gets duplicated."],
+      ["Modules and integrations", "Build the agreed modules, roles, and interfaces between the systems involved."],
+      ["Migration and rollout", "Plan how records move, how exceptions are handled, and how each team begins using the new workflow."],
+    ],
+    answers: [
+      ["Can an ERP project start with one module?", "Yes. Start with a well-defined workflow, such as inventory or approvals, then identify the data it shares with other modules before expanding."],
+      ["Can an ERP connect to existing tools?", "Integrations can be scoped. We review available APIs, ownership of key records, and how errors and reconciliation should be handled."],
+    ],
+  },
+  {
+    id: "cms-development",
+    group: "software",
+    title: "CMS Development",
+    icon: Layers3,
+    description: "Content models and editing tools built for your publishing team.",
+    summary: "A content management system gives editors a way to maintain pages and publish updates. SutraNex designs CMS models, permissions, and editorial workflows around who manages content and where it is displayed.",
+    bestFor: "Teams managing repeatable content such as resources, case studies, product information, or landing pages.",
+    deliverables: [
+      ["Content modeling", "Define the fields, relationships, and reusable types editors will work with."],
+      ["Editing and publishing", "Set up practical editor views, preview flows, and permission levels based on the team’s needs."],
+      ["Integration and handover", "Connect the CMS to the site or application and document common publishing tasks."],
+    ],
+    answers: [
+      ["What is a headless CMS?", "A headless CMS manages content separately from the website or app that displays it. It can suit teams that publish the same content to multiple interfaces."],
+      ["Does the Content & Commerce package include a CMS?", "Yes. Content & Commerce includes a CMS, a starter e-commerce setup, and up to 24 pages."],
+    ],
+  },
+  {
+    id: "performance-marketing",
+    group: "growth",
+    title: "Performance Marketing",
+    icon: Target,
+    description: "Paid campaigns and landing pages tied to measurable business goals.",
+    summary: "SutraNex plans performance marketing around a measurable action, such as a qualified inquiry or sale. The work can connect campaign strategy, landing pages, and conversion tracking so teams can make more informed budget decisions.",
+    bestFor: "Businesses that want to understand which paid campaigns generate leads or sales.",
+    deliverables: [
+      ["Campaign planning", "Define the audience, offer, channels, and conversion goals before spending."],
+      ["Landing page alignment", "Bring the campaign message and landing page together around the action the visitor should take."],
+      ["Measurement", "Define tracking events and reporting around conversion quality, volume, and cost."],
+    ],
+    answers: [
+      ["Is ad spend part of the service?", "The scope and media budget are agreed separately. Ad spend is the amount paid to the advertising platform."],
+      ["What should I measure first?", "Start with a reliable event that represents a valuable action. Where possible, connect lead or sales quality to the campaign that brought the visitor."],
+    ],
+  },
+  {
+    id: "seo",
+    group: "growth",
+    title: "Search Engine Optimization",
+    icon: Search,
+    description: "Technical, on-page, and local SEO for sustainable search visibility.",
+    summary: "SutraNex helps businesses improve search visibility through technical SEO, useful page content, and better internal linking. We look for issues in how pages are crawled, indexed, and understood, then prioritize changes against your goals.",
+    bestFor: "Businesses launching a site, migrating content, or looking to reach more relevant searchers.",
+    deliverables: [
+      ["Technical review", "Check crawl paths, indexing signals, redirects, duplicate URLs, and page performance."],
+      ["On-page and local SEO", "Improve titles, page structure, and internal links. Where relevant, review local landing pages and business profile information."],
+      ["Search measurement", "Define a baseline and track indexing, relevant queries, and actions that matter to the business."],
+    ],
+    answers: [
+      ["Can SEO guarantee a ranking?", "Search rankings depend on many factors, including relevance, competition, and indexing. We can identify and improve the issues within your control."],
+      ["How do I prepare for a site migration?", "Inventory important pages, map old URLs to their replacements, and verify redirects, canonical URLs, and sitemaps before and after launch."],
+    ],
+  },
+  {
+    id: "aeo",
+    group: "growth",
+    title: "Answer Engine Optimization",
+    icon: MessageSquareQuote,
+    description: "Direct answers and clearer content for question-led discovery.",
+    summary: "Answer Engine Optimization (AEO) makes it easier for readers and answer systems to find a direct response on a page. SutraNex pairs real audience questions with concise answers, the context needed to understand them, and links to the relevant next step.",
+    bestFor: "Service sites explaining how an offer works, what it includes, and who it is for.",
+    deliverables: [
+      ["Question research", "Identify the questions prospects ask when they compare options, plan a project, or evaluate cost and scope."],
+      ["Answer-led page edits", "Put the answer close to the question, then add examples, limits, and supporting detail where useful."],
+      ["Content validation", "Review that answers match the actual offering and that related pages are linked with descriptive text."],
+    ],
+    answers: [
+      ["What is the difference between AEO and SEO?", "SEO improves how pages are discovered and understood in search. AEO focuses on how clearly a page answers specific questions. The same page can benefit from both."],
+      ["Do all pages need an FAQ?", "Add questions when they help readers make a decision. On some pages the clearest answer belongs in the introduction, a comparison, or the main service description."],
+    ],
+  },
+  {
+    id: "geo",
+    group: "growth",
+    title: "Generative Engine Optimization",
+    icon: Sparkles,
+    description: "Clear, well-supported content for discovery in AI-generated search.",
+    summary: "Generative Engine Optimization (GEO) improves how clearly AI-assisted search can understand a site's content. SutraNex focuses on crawlable pages, accurate entity information, and specific claims that readers and systems can verify.",
+    bestFor: "Teams whose buyers compare services using AI-assisted search and want their online information to be easier to understand.",
+    deliverables: [
+      ["Entity and content review", "Check that your business name, services, and key details are described consistently across important pages."],
+      ["Evidence and context", "Improve pages with specific explanations, examples, and trustworthy references where they substantiate a claim."],
+      ["Visibility tracking", "Monitor indexing and the available AI-search reports after publication, where the platform supports them."],
+    ],
+    answers: [
+      ["Does GEO replace technical SEO?", "No. The work builds on accessible, crawlable pages and accurate content. Clear facts, original detail, and indexability are useful for search and AI-assisted discovery."],
+      ["Can SutraNex guarantee AI citations?", "Citation and inclusion decisions belong to each platform. We can improve page clarity and discoverability and monitor available visibility signals over time."],
+    ],
+  },
 ];
+
+export function servicePath(id: string) {
+  return `/services/${id}`;
+}

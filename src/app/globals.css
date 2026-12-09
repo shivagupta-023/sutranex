@@ -9,9 +9,22 @@
   --font-mono: var(--font-geist-mono), monospace;
 }
 
+:root {
+  --page-gutter: clamp(1rem, 4.8vw, 1.25rem);
+  --header-height: 4.25rem;
+}
+
+@media (width >= 768px) {
+  :root { --page-gutter: 3rem; }
+}
+
+@media (width >= 1024px) {
+  :root { --header-height: 4.75rem; }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: calc(var(--header-height) + 1.25rem);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -20,15 +33,16 @@ body { background: #08080a; color: #f5f4f0; }
 :focus-visible { outline: 2px solid #8b78ff; outline-offset: 5px; }
 
 @utility shell {
-  width: min(100% - 2.5rem, 1280px);
+  width: min(calc(100% - 2 * var(--page-gutter)), 1280px);
   margin-inline: auto;
-  @media (width >= 768px) { width: min(100% - 6rem, 1280px); }
 }
 
 @utility section-title {
-  font-size: clamp(2.35rem, 5.8vw, 6.25rem);
+  font-size: clamp(2.1rem, 9.4vw, 2.85rem);
+  @media (width >= 768px) { font-size: clamp(2.35rem, 5.8vw, 6.25rem); }
   line-height: .94;
-  letter-spacing: -.075em;
+  letter-spacing: -.062em;
+  word-spacing: .035em;
   font-weight: 650;
   text-wrap: balance;
 }
@@ -37,6 +51,35 @@ body { background: #08080a; color: #f5f4f0; }
 #pause-marquee:checked + label .marquee-play { display: block; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
+.service-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    14rem circle at var(--spotlight-x, 75%) var(--spotlight-y, 20%),
+    color-mix(in srgb, var(--service-accent) 25%, transparent),
+    transparent 80%
+  );
+  transition: opacity .32s ease;
+}
+
+.service-spotlight:hover::before,
+.service-spotlight:focus-visible::before { opacity: 1; }
+
+[data-reveal-item]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-art-object { animation: service-float 5s ease-in-out infinite alternate; }
+}
+
+@keyframes service-float { to { transform: translateY(-.45rem) rotate(3deg); } }
+
 @keyframes float-mark { to { transform: translateY(-12px) rotate(14deg); } }
 @keyframes contact-light { to { transform: translate(10%, -10%) scale(1.2); } }
 
