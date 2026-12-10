@@ -12,7 +12,7 @@ export function About() {
             <p className="max-w-[37rem] text-base leading-relaxed text-black/70 md:text-lg">SutraNex designs and develops websites, online stores, and custom software. We also help businesses improve how their sites perform and how customers find them through search, AI answers, and paid campaigns.</p>
             <a href="#founder" className="group flex min-h-11 w-fit items-center gap-3 text-sm font-semibold hover:text-[#5d48c4]">
               <span className="grid size-11 place-items-center rounded-full bg-ink text-acid"><Asterisk className="size-6" aria-hidden="true" /></span>
-              Meet Shiva, our founder <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              Meet our founders <ArrowDownRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
           </div>
         </div>

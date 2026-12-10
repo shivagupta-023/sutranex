@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ServiceTabs } from "./ServiceTabs";
 import { serviceGroups, servicePath, services, type ServiceGroup } from "@/data/services";
 import { Eyebrow } from "./ui";
 
@@ -7,6 +8,7 @@ export const serviceAccents: Record<ServiceGroup, string> = {
   web: "[--service-accent:#ddfc5d]",
   software: "[--service-accent:#bfb0ff]",
   growth: "[--service-accent:#83e6ff]",
+  video: "[--service-accent:#ffab76]",
 };
 
 const previousAnchors: Readonly<Record<string, string | undefined>> = {
@@ -26,39 +28,53 @@ export function Services() {
             <div className="mb-3.5 text-acid md:mb-5"><Eyebrow>Services</Eyebrow></div>
             <h2 className="section-title uppercase">Design. Build. Grow.</h2>
           </div>
-          <p className="max-w-[36ch] text-sm leading-relaxed text-muted md:text-lg">Build a better website, launch a store, connect your business systems, or help customers find you.</p>
+          <p className="max-w-[36ch] text-sm leading-relaxed text-muted md:text-lg">Build a better website, launch a store, connect your business systems, create videos, or help customers find you.</p>
         </div>
 
-        <div className="grid gap-7 md:gap-13">
-          {serviceGroups.map((group) => (
-            <section key={group.id} id={`services-${group.id}`} aria-labelledby={`services-${group.id}-title`} className={serviceAccents[group.id]} data-reveal-group>
-              <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 border-t border-white/15 pt-3.5 md:mb-4 md:pt-4" data-reveal-item>
-                <h3 id={`services-${group.id}-title`} className="text-lg font-semibold tracking-tight text-[var(--service-accent)] md:text-xl">{group.title}</h3>
-                <p className="text-xs leading-snug text-muted md:text-sm">{group.description}</p>
-              </div>
-              <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-                {services.filter((service) => service.group === group.id).map(({ id, title, icon: Icon, description }) => (
-                  <li key={id} id={id} data-reveal-item className="relative min-w-0">
-                    {previousAnchors[id] && <span id={previousAnchors[id]} aria-hidden="true" className="absolute top-0" />}
-                    <Link
-                      href={servicePath(id)}
-                      prefetch={false}
-                      data-service-spotlight
-                      className="service-spotlight group relative isolate grid h-full min-h-36 grid-cols-[minmax(0,1fr)_auto] content-start gap-y-2 overflow-hidden rounded-2xl border border-white/12 bg-white/[.045] p-3 transition-colors hover:border-white/35 focus-visible:outline-offset-[-3px] active:border-[var(--service-accent)] sm:p-4 lg:min-h-45 lg:bg-white/[.035] lg:p-5"
-                    >
-                      <span className="col-start-1 row-start-1 mb-1 grid size-9 place-items-center rounded-[.7rem] border border-white/12 bg-white/5 text-[var(--service-accent)] transition-transform duration-300 group-hover:-translate-y-1 lg:mb-4 lg:size-10 lg:rounded-xl">
-                        <Icon aria-hidden="true" className="size-5" strokeWidth={1.65} />
-                      </span>
-                      <h4 className="col-span-2 col-start-1 row-start-2 text-[.925rem] leading-snug font-semibold tracking-[-.025em] sm:text-base lg:text-lg lg:leading-tight lg:tracking-[-.035em]">{title}</h4>
-                      <p className="col-span-2 col-start-1 row-start-3 text-xs leading-relaxed text-muted sm:text-sm">{description}</p>
-                      <ArrowUpRight aria-hidden="true" className="col-start-2 row-start-1 size-4 self-start text-[var(--service-accent)] lg:text-white/55 transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--service-accent)]" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <ServiceTabs tabs={serviceGroups.map(({ id, title }) => ({ id, title, accent: serviceAccents[id], count: services.filter((service) => service.group === id).length }))}>
+          {serviceGroups.map((group, groupIndex) => {
+            const items = services.filter((service) => service.group === group.id);
+            return (
+              <section key={group.id} aria-labelledby={`services-${group.id}-title`} className={`${serviceAccents[group.id]} grid gap-3 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-4`}>
+                <div className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] p-4 sm:p-5 lg:flex lg:flex-col lg:p-7">
+                  <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 -z-10 size-64 rounded-full bg-[var(--service-accent)] opacity-[.09] blur-3xl" />
+                  <p className="font-mono text-xs tracking-[.14em] text-[var(--service-accent)]">{String(groupIndex + 1).padStart(2, "0")} / {String(serviceGroups.length).padStart(2, "0")}</p>
+                  <h3 id={`services-${group.id}-title`} className="mt-2 text-2xl leading-tight font-semibold tracking-[-.04em] lg:mt-5 lg:text-[2.1rem]">{group.title}</h3>
+                  <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-muted lg:mt-3 lg:text-base">{group.description}</p>
+                  <ul aria-hidden="true" className="mt-6 hidden flex-wrap gap-1.5 lg:flex">
+                    {items.map(({ id, icon: Icon }) => (
+                      <li key={id} className="grid size-9 place-items-center rounded-lg border border-white/10 bg-white/[.04] text-[var(--service-accent)]"><Icon className="size-4" strokeWidth={1.65} /></li>
+                    ))}
+                  </ul>
+                  <a href="#contact" className="group mt-auto hidden items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm font-semibold text-paper transition-colors hover:text-[var(--service-accent)] lg:mt-10 lg:flex">
+                    Discuss a {group.title.toLowerCase()} project
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+                <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3">
+                  {items.map(({ id, title, icon: Icon, description }) => (
+                    <li key={id} id={id} className="relative min-w-0 scroll-mt-32">
+                      {previousAnchors[id] && <span id={previousAnchors[id]} aria-hidden="true" className="absolute top-0" />}
+                      <Link
+                        href={servicePath(id)}
+                        prefetch={false}
+                        data-service-spotlight
+                        className="service-spotlight group relative isolate grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3.5 gap-y-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-4 transition-colors hover:border-white/30 focus-visible:outline-offset-[-3px] active:border-[var(--service-accent)] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-2 sm:p-5 lg:p-6"
+                      >
+                        <span className="col-start-1 row-span-2 row-start-1 grid size-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-[var(--service-accent)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:row-span-1 sm:mb-3 lg:size-11">
+                          <Icon aria-hidden="true" className="size-5" strokeWidth={1.65} />
+                        </span>
+                        <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 size-4 text-white/50 transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--service-accent)] sm:col-start-2" />
+                        <h4 className="col-start-2 row-start-1 text-base leading-snug font-semibold tracking-[-.025em] sm:col-span-2 sm:col-start-1 sm:row-start-2 lg:text-lg lg:tracking-[-.035em]">{title}</h4>
+                        <p className="col-span-2 col-start-2 text-[.8rem] leading-relaxed text-muted sm:col-start-1 sm:text-sm">{description}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </ServiceTabs>
       </div>
     </section>
   );

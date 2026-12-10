@@ -28,11 +28,15 @@ export function Packages() {
           {packages.map((plan) => (
             <article key={plan.id} id={`package-${plan.id}`} data-reveal-item className={`flex min-w-0 snap-start flex-col rounded-[1.5rem] border p-4 sm:p-6 xl:p-8 ${cardTheme[plan.theme]}`}>
               <div className="mb-4 border-b border-current/16 pb-4 md:mb-5 md:pb-5 xl:mb-6 xl:pb-6">
-                <h3 className="text-base font-semibold text-[var(--plan-accent)]">{plan.title}</h3>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-base font-semibold whitespace-nowrap text-[var(--plan-accent)]">{plan.title}</h3>
+                  {plan.id === "commerce" && <span className="rounded-full bg-[#1d1531] px-2.5 py-1 font-mono text-[.65rem] font-medium tracking-[.1em] text-[#ddd3ff] uppercase">Most popular</span>}
+                </div>
                 <p className="mt-3 text-[clamp(2rem,3.3vw,3.45rem)] leading-none font-[650] tracking-[-.07em]">{plan.scope}</p>
                 <p className="mt-3 text-sm leading-relaxed opacity-80 md:min-h-16">{plan.description}</p>
               </div>
 
+              <p className="mb-3 font-mono text-[.68rem] tracking-[.12em] uppercase opacity-60">{plan.included.length} features included</p>
               <ul className="space-y-2.5 pb-4 md:pb-5">
                 {plan.included.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
@@ -41,7 +45,7 @@ export function Packages() {
                   </li>
                 ))}
               </ul>
-              <ul aria-label="First-year hosting and domain" className="mt-auto space-y-2.5 border-t border-current/16 pt-4 md:pt-5">
+              <ul aria-label="First-year hosting and domain" className="space-y-2.5 md:mt-auto border-t border-current/16 pt-4 md:pt-5">
                 {plan.hosting.map((item, index) => {
                   const Icon = index === plan.hosting.length - 1 ? Globe2 : Server;
                   return (

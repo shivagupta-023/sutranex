@@ -63,11 +63,10 @@ export function Navbar({ home = true }: { home?: boolean }) {
         <div onClick={() => setOpen(false)} className="max-[359px]:[&_a]:gap-1.5 max-[359px]:[&_img]:size-7">
           <Wordmark href={sectionHref("home")} />
         </div>
-        <nav aria-label="Main navigation" className="hidden items-center gap-3.5 lg:flex xl:gap-5 2xl:gap-6">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[.035] p-1 backdrop-blur-md lg:flex">
           {navigation.map(([label, id]) => (
-            <SectionLink key={id} href={sectionHref(id)} {...sectionLinkProps} aria-current={active === id ? "location" : undefined} className="group relative py-4 text-[13px] font-medium text-muted transition-colors hover:text-white aria-[current=location]:text-white">
+            <SectionLink key={id} href={sectionHref(id)} {...sectionLinkProps} aria-current={active === id ? "location" : undefined} className="rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-white aria-[current=location]:bg-white/10 aria-[current=location]:text-white xl:px-5">
               {label}
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-acid transition-transform group-hover:scale-x-100 group-aria-[current=location]:scale-x-100" />
             </SectionLink>
           ))}
         </nav>

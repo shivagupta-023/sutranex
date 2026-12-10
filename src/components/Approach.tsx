@@ -1,5 +1,7 @@
-import { ArrowUpRight, Asterisk } from "lucide-react";
+import { ArrowUpRight, Asterisk, Cpu, Gauge, Handshake, LifeBuoy, Lightbulb, Target } from "lucide-react";
 import { Eyebrow } from "./ui";
+
+const strengthIcons = [Cpu, Lightbulb, Target, Gauge, Handshake, LifeBuoy];
 
 const strengths = [
   ["Modern Technology", "We choose the stack around your content, workload, and the team that will maintain it."],
@@ -19,21 +21,38 @@ const phases = [
 
 export function WhyUs() {
   return (
-    <section id="approach" className="py-16 md:py-32">
-      <div className="shell grid gap-7 md:gap-12 lg:grid-cols-[1fr_1.04fr]">
-        <div data-reveal>
-          <div className="mb-3.5 text-acid md:mb-6"><Eyebrow>Why SutraNex</Eyebrow></div>
-          <h2 className="section-title uppercase lg:max-w-[11ch]">Why businesses choose SutraNex.</h2>
+    <section id="approach" className="relative isolate overflow-hidden py-16 md:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem] bg-[radial-gradient(ellipse_at_15%_0%,#ddfc5d14,transparent_60%)]" />
+      <div className="shell">
+        <div data-reveal className="mb-8 grid gap-4 md:mb-14 lg:grid-cols-[1.2fr_.8fr] lg:items-end lg:gap-10">
+          <div>
+            <div className="mb-3.5 text-acid md:mb-5"><Eyebrow>Why SutraNex</Eyebrow></div>
+            <h2 className="section-title max-w-[14ch] uppercase">Why businesses choose SutraNex.</h2>
+          </div>
+          <div className="grid gap-5">
+            <p className="max-w-[38ch] text-sm leading-relaxed text-muted md:text-lg">One team for design, development, and growth, focused on what your customers and your team actually need.</p>
+            <a href="#contact" className="group inline-flex w-fit items-center gap-2 text-sm font-semibold text-acid">
+              Talk to us about your project
+              <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
         </div>
-        <dl className="border-t border-white/20">
-          {strengths.map(([title, text]) => (
-            <div key={title} data-reveal className="grid items-start gap-2 border-b border-white/20 py-4 md:grid-cols-[1fr_auto] md:py-5">
-              <dt className="text-xl font-medium tracking-[-.035em] md:text-2xl">{title}</dt>
-              <ArrowUpRight aria-hidden="true" className="hidden size-5 text-acid md:block" />
-              <dd className="max-w-[43ch] text-sm leading-relaxed text-muted">{text}</dd>
-            </div>
-          ))}
-        </dl>
+        <ul data-reveal-group className="grid gap-2 sm:grid-cols-2 md:gap-3 lg:grid-cols-3">
+          {strengths.map(([title, text], index) => {
+            const Icon = strengthIcons[index];
+            return (
+              <li key={title} data-reveal-item className="group relative isolate overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] p-4 transition-colors hover:border-acid/35 sm:p-6 lg:min-h-64 lg:p-7">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-16 -z-10 size-44 rounded-full bg-acid opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-[.08]" />
+                <div className="flex items-center justify-between gap-4 max-sm:float-left max-sm:mr-3.5">
+                  <span className="grid size-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-acid lg:size-12"><Icon aria-hidden="true" className="size-5" strokeWidth={1.6} /></span>
+                  <span aria-hidden="true" className="hidden font-mono text-sm text-white/30 sm:block">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="text-lg leading-snug font-semibold tracking-[-.035em] sm:mt-8 lg:mt-12 lg:text-[1.35rem]">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted max-sm:clear-left max-sm:pt-2 sm:mt-2.5">{text}</p>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -66,21 +85,46 @@ export function Process() {
   );
 }
 
+const founders = [
+  {
+    name: "Shiva",
+    role: "Founder & Developer",
+    bio: "Passionate about technology, creative development, and building digital experiences that help businesses grow.",
+    tone: "bg-[#ddd7f2] text-[#5d48c4]",
+  },
+  {
+    name: "Deepanshu",
+    role: "Co-Founder",
+    bio: "Focused on understanding each client’s goals and turning them into digital solutions that deliver real results.",
+    tone: "bg-[#e6f5b8] text-[#4d6b00]",
+  },
+];
+
 export function Founder() {
   return (
     <section id="founder" className="bg-paper py-16 text-ink md:py-30">
-      <div className="shell grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-x-3.5 gap-y-4 rounded-[1.35rem] border border-black/10 bg-white p-4 md:grid-cols-[.8fr_1fr] md:gap-x-16 md:gap-y-5 md:rounded-none md:border-0 md:bg-transparent md:p-0">
-        <div aria-hidden="true" className="relative grid aspect-square place-items-center overflow-hidden rounded-xl bg-[#ddd7f2] md:row-span-2 md:aspect-[1.55] md:rounded-lg">
-          <div className="absolute aspect-square w-[55%] rounded-full border border-[#5d48c4]/30" />
-          <div className="absolute aspect-square w-[68%] rounded-full border border-dashed border-[#5d48c4]/35" />
-          <Asterisk className="size-[42%] -rotate-12 text-[#5d48c4] md:size-[40%]" strokeWidth={1} />
+      <div className="shell">
+        <div data-reveal className="mb-7 md:mb-12">
+          <div className="mb-2.5 text-[#5d48c4] md:mb-5"><Eyebrow>Meet the founders</Eyebrow></div>
+          <h2 className="section-title max-w-[14ch]">The people behind SutraNex.</h2>
         </div>
-        <div data-reveal className="min-w-0 md:self-end">
-          <div className="mb-2.5 text-[#5d48c4] md:mb-6"><Eyebrow>Meet the founder</Eyebrow></div>
-          <h2 className="section-title">Shiva</h2>
-          <p className="mt-1.5 text-sm font-semibold md:mt-3 md:text-lg">Founder &amp; Developer</p>
-        </div>
-        <p data-reveal className="col-span-2 max-w-[38ch] text-sm leading-relaxed text-black/70 md:col-span-1 md:col-start-2 md:self-start md:text-lg">Passionate about technology, creative development, and building digital experiences that help businesses grow.</p>
+        <ul data-reveal-group className="grid gap-3 md:grid-cols-2 md:gap-5">
+          {founders.map(({ name, role, bio, tone }) => (
+            <li key={name} data-reveal-item className="grid grid-cols-[4.75rem_minmax(0,1fr)] items-center gap-x-3.5 gap-y-4 rounded-[1.35rem] border border-black/10 bg-white p-4 md:grid-cols-1 md:items-start md:gap-y-0 md:rounded-[1.75rem] md:p-5 lg:p-6">
+              <div aria-hidden="true" className={`relative grid aspect-square place-items-center overflow-hidden rounded-xl md:mb-6 md:aspect-[1.55] md:rounded-2xl ${tone}`}>
+                <div className="absolute aspect-square w-[55%] rounded-full border border-current/30 md:w-[42%]" />
+                <div className="absolute aspect-square w-[68%] rounded-full border border-dashed border-current/35 md:w-[54%]" />
+                <Asterisk className="size-[42%] -rotate-12 md:size-[30%]" strokeWidth={1} />
+                <span className="absolute bottom-4 left-5 hidden text-[clamp(3rem,7vw,6rem)] leading-none font-[650] tracking-[-.07em] opacity-15 md:block">{name.charAt(0)}</span>
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-[clamp(1.9rem,8vw,2.4rem)] leading-none font-[650] tracking-[-.06em] md:text-[clamp(2.4rem,4vw,3.75rem)]">{name}</h3>
+                <p className="mt-1.5 text-sm font-semibold md:mt-3 md:text-lg">{role}</p>
+              </div>
+              <p className="col-span-2 max-w-[42ch] text-sm leading-relaxed text-black/70 md:col-span-1 md:mt-3 md:text-base lg:text-lg">{bio}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

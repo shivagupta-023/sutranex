@@ -11,40 +11,40 @@ function HeroArtwork() {
     <div
       data-hero-enter
       aria-hidden="true"
-      className="pointer-events-none relative row-start-3 aspect-[1.7] w-full overflow-hidden rounded-[1.35rem] border border-[#a39aff]/24 bg-[radial-gradient(ellipse_at_55%_115%,#2e1c6888,transparent_70%),linear-gradient(155deg,#181326,#0b0a12_72%)] sm:col-start-2 sm:row-span-4 sm:row-start-1 sm:aspect-[1.02] sm:self-center lg:absolute lg:top-[-4rem] lg:right-[-3.5rem] lg:aspect-square lg:w-[56%] lg:overflow-visible lg:border-0 lg:bg-none"
+      className="pointer-events-none relative mx-auto aspect-square w-[min(100%,26rem)] sm:w-[min(100%,32rem)] lg:mx-0 lg:-mr-[8%] lg:w-[118%] lg:max-w-[46rem] lg:justify-self-end"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#b8aaff12_1px,transparent_1px),linear-gradient(to_bottom,#b8aaff12_1px,transparent_1px)] bg-size-[1.5rem_1.5rem] [mask-image:radial-gradient(ellipse,black,transparent_76%)] lg:hidden" />
-      <div className="absolute top-1/2 left-1/2 aspect-square h-[116%] -translate-x-1/2 -translate-y-1/2 lg:inset-0 lg:size-full lg:translate-none">
-        <div className="absolute inset-[8%] rounded-full border border-[#a5a0ff]/19" />
-        <div className="absolute inset-[15%] rounded-full border border-dashed border-[#a5a0ff]/24" />
-        <div className="absolute inset-x-[2%] top-1/2 border-t border-[#a5a0ff]/12" />
-        <div className="absolute inset-y-[2%] left-1/2 border-l border-[#a5a0ff]/12" />
-        <div className="absolute inset-0">
-          <HeroKnot />
-          <Image src="/images/hero.webp" alt="" fill preload sizes="(min-width: 1024px) 56vw, (min-width: 640px) 46vw, 66vw" className="object-contain mix-blend-screen transition-opacity duration-300 peer-data-[ready=true]:opacity-0 [mask-image:radial-gradient(ellipse_at_center,black_46%,transparent_73%)]" />
-        </div>
+      <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,#5b3cff55,#2a1a8a22_45%,transparent_70%)] blur-2xl" />
+      <div className="absolute inset-[4%] rounded-full border border-[#a5a0ff]/15" />
+      <div className="absolute inset-[12%] animate-[spin_60s_linear_infinite] rounded-full border border-dashed border-[#a5a0ff]/20 motion-reduce:animate-none" />
+      <div className="absolute inset-x-0 top-1/2 border-t border-[#a5a0ff]/10" />
+      <div className="absolute inset-y-0 left-1/2 border-l border-[#a5a0ff]/10" />
+      <div className="absolute inset-0">
+        <HeroKnot />
+        <Image src="/images/hero.webp" alt="" fill preload sizes="(min-width: 1024px) 50vw, 90vw" className="object-contain mix-blend-screen transition-opacity duration-300 peer-data-[ready=true]:opacity-0 [mask-image:radial-gradient(ellipse_at_center,black_46%,transparent_73%)]" />
       </div>
-      <Asterisk className="absolute top-[13%] right-[8%] size-5 text-acid lg:right-[16%] lg:size-8 lg:animate-[float-mark_6s_ease-in-out_infinite_alternate]" strokeWidth={1.3} />
-      <span className="absolute bottom-[13%] left-[8%] font-mono text-lg text-[#a39aff] lg:bottom-[20%] lg:left-[12%] lg:text-xl">+</span>
+      <div className="absolute bottom-[3%] left-1/2 h-[6%] w-[46%] -translate-x-1/2 rounded-[50%] bg-[#4b2fff]/25 blur-2xl" />
+      <Asterisk className="absolute top-[9%] right-[10%] size-6 text-acid lg:size-9 lg:animate-[float-mark_6s_ease-in-out_infinite_alternate]" strokeWidth={1.3} />
+      <span className="absolute bottom-[14%] left-[7%] font-mono text-lg text-[#a39aff] lg:text-2xl">+</span>
     </div>
   );
 }
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden border-b border-white/10 pt-[calc(var(--header-height)+1.15rem)] pb-5 sm:pt-[calc(var(--header-height)+2.5rem)] sm:pb-9 lg:min-h-[min(800px,100svh)] lg:pt-[10rem] lg:pb-0">
-      <div className="shell relative grid gap-y-3.5 sm:grid-cols-[1.08fr_.92fr] sm:gap-x-6 sm:gap-y-4 lg:min-h-[38rem] lg:grid-cols-2 lg:gap-0">
-        <div className="contents lg:relative lg:z-10 lg:flex lg:min-w-0 lg:flex-col lg:items-start">
-          <div data-hero-enter className="row-start-1 self-start text-acid max-[359px]:[&>p]:text-[.625rem] max-[359px]:[&>p]:tracking-[.11em] lg:mb-9"><Eyebrow>Technology &amp; digital growth agency</Eyebrow></div>
-          <h1 className="row-start-2 text-[clamp(1.9rem,8.85vw,3.9rem)] leading-[.94] font-[660] tracking-[-.065em] [word-spacing:.035em] sm:text-[clamp(2rem,4.62vw,3.85rem)] lg:w-[115%] lg:text-[clamp(3.6rem,5.55vw,6rem)]">
+    <section id="home" className="relative isolate overflow-hidden border-b border-white/10 pt-[calc(var(--header-height)+2rem)] pb-8 sm:pt-[calc(var(--header-height)+3rem)] lg:flex lg:min-h-[min(940px,100svh)] lg:flex-col lg:pt-(--header-height) lg:pb-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_78%_45%,#2b1a7a33,transparent_70%)]" />
+      <div className="shell grid items-center gap-y-6 sm:gap-y-8 lg:flex-1 lg:grid-cols-[1.08fr_.92fr] lg:gap-x-4 lg:py-10">
+        <div className="relative z-10 flex min-w-0 flex-col items-start @container">
+          <div data-hero-enter className="mb-5 text-acid max-sm:[&>p]:gap-2 max-sm:[&>p]:text-[.66rem] max-sm:[&>p]:tracking-[.1em] max-[359px]:[&>p]:text-[.6rem] max-[359px]:[&>p]:tracking-[.06em] lg:mb-8"><Eyebrow>Technology &amp; digital growth agency</Eyebrow></div>
+          <h1 className="w-full text-[clamp(2.1rem,10.6cqi,6.1rem)] leading-[.93] font-[660] tracking-[-.06em] [word-spacing:.035em]">
             {headline.map((line, index) => (
               <span className="block overflow-hidden pb-[.08em]" key={line}>
-                <span data-hero-line className={`block ${index === headline.length - 1 ? "text-acid" : ""}`}>{line}</span>
+                <span data-hero-line className={`block whitespace-nowrap ${index === headline.length - 1 ? "text-acid" : ""}`}>{line}</span>
               </span>
             ))}
           </h1>
-          <p data-hero-enter className="row-start-5 max-w-[34rem] text-sm leading-relaxed text-muted sm:row-start-3 lg:mt-7 lg:max-w-[29rem] lg:text-lg">SutraNex designs websites and 3D experiences, builds custom business software, and helps customers find you through search and performance marketing.</p>
-          <div data-hero-enter className="row-start-4 grid grid-cols-2 gap-2 sm:max-w-[24rem] lg:mt-8 lg:flex lg:max-w-none lg:flex-wrap lg:gap-2.5 max-lg:[&>a]:w-full max-lg:[&>a]:justify-between max-lg:[&>a]:gap-1.5 max-lg:[&>a]:px-3 max-[359px]:[&>a]:text-xs max-lg:[&>a>svg]:size-3.5">
+          <p data-hero-enter className="mt-5 max-w-[30rem] text-[.95rem] leading-relaxed text-muted sm:text-base lg:mt-8 lg:text-lg">SutraNex designs websites and 3D experiences, builds custom business software, and helps customers find you through search and performance marketing.</p>
+          <div data-hero-enter className="mt-7 grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap lg:mt-10 max-sm:[&>a]:w-full max-sm:[&>a]:justify-between max-sm:[&>a]:gap-1 max-sm:[&>a]:px-3.5 max-sm:[&>a]:text-[.8rem] max-sm:[&>a]:whitespace-nowrap max-[359px]:[&>a]:px-3 max-[359px]:[&>a]:text-[.72rem]">
             <Action href="#work" solid>Explore Our Work</Action>
             <Action href="#contact">Start a Project</Action>
           </div>
@@ -60,13 +60,13 @@ export function Hero() {
   );
 }
 
-const values = ["Web Design & Development", "3D Web Experiences", "E-commerce", "Business Software", "Search & Performance Marketing"];
+const values = ["Web Design & Development", "3D Web Experiences", "E-commerce", "Business Software", "Video Production", "Motion & 3D Animation", "Search & Performance Marketing"];
 
 export function Marquee() {
   return (
     <>
       <nav aria-label="Explore capabilities" className="bg-acid text-ink lg:hidden">
-        <ul className="shell grid grid-cols-3 divide-x divide-ink/20">
+        <ul className="shell grid grid-cols-2 divide-ink/20 sm:grid-cols-4 sm:divide-x max-sm:[&>li]:border-ink/20 max-sm:[&>li:nth-child(odd)]:border-r max-sm:[&>li:nth-child(-n+2)]:border-b">
           {serviceGroups.map(({ id, title }) => (
             <li key={id}>
               <a href={`#services-${id}`} className="flex min-h-12 items-center justify-between gap-1 px-2 py-2 text-[.7rem] leading-tight font-semibold transition-colors hover:bg-ink/10 focus-visible:outline-offset-[-3px] sm:px-4 sm:text-sm">

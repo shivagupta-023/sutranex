@@ -54,7 +54,7 @@ export function PackageRail({ children, count }: { children: ReactNode; count: n
         role="region"
         aria-label="Website packages"
         data-reveal-group
-        className="relative -mx-(--page-gutter) grid snap-x snap-mandatory auto-cols-[min(86%,22rem)] grid-flow-col items-stretch gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain px-(--page-gutter) py-1.5 scroll-px-(--page-gutter) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:snap-none md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:overflow-visible md:px-0 md:py-0"
+        className="relative -mx-(--page-gutter) grid snap-x snap-mandatory auto-cols-[min(86%,22rem)] grid-flow-col items-start gap-3 md:items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain px-(--page-gutter) py-1.5 scroll-px-(--page-gutter) [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:snap-none md:auto-cols-auto md:grid-flow-row md:grid-cols-3 md:overflow-visible md:px-0 md:py-0"
       >
         {children}
       </div>

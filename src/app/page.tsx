@@ -28,7 +28,7 @@ export default function Home() {
             url: resourceUrl("/"),
             description: site.description,
             logo: resourceUrl("/brand/sutranex-mark.png"),
-            founder: { "@type": "Person", name: "Shiva" },
+            founder: [{ "@type": "Person", name: "Shiva" }, { "@type": "Person", name: "Deepanshu" }],
             email: site.email || undefined,
             sameAs: site.socials.flatMap(({ url }) => url ? [url] : []),
           },

@@ -1,12 +1,13 @@
 import {
-  Blocks, Box, Cloud, Layers3, MessageSquareQuote, PanelsTopLeft, Search,
-  ShoppingBag, Sparkles, Target, UsersRound, Workflow, type LucideIcon,
+  Blocks, Box, Clapperboard, Cloud, Film, Layers3, Megaphone, MessageSquareQuote, MonitorPlay, PanelsTopLeft,
+  Presentation, Rotate3d, Search, Shapes, ShoppingBag, Smartphone, Sparkles, Target, UsersRound, Workflow, type LucideIcon,
 } from "lucide-react";
 
 export const serviceGroups = [
   { id: "web", title: "Web & commerce", description: "Websites, online stores, and interactive experiences." },
   { id: "software", title: "Business software", description: "Applications that connect teams, data, and workflows." },
   { id: "growth", title: "Marketing & search", description: "Paid campaigns and visibility in search and AI answers." },
+  { id: "video", title: "Video & motion", description: "Brand films, edits, animation, and short-form content." },
 ] as const;
 
 export type ServiceGroup = (typeof serviceGroups)[number]["id"];
@@ -239,6 +240,150 @@ export const services: readonly Service[] = [
     answers: [
       ["Does GEO replace technical SEO?", "No. The work builds on accessible, crawlable pages and accurate content. Clear facts, original detail, and indexability are useful for search and AI-assisted discovery."],
       ["Can SutraNex guarantee AI citations?", "Citation and inclusion decisions belong to each platform. We can improve page clarity and discoverability and monitor available visibility signals over time."],
+    ],
+  },
+  {
+    id: "video-production",
+    group: "video",
+    title: "Video Production",
+    icon: Clapperboard,
+    description: "Brand films, product shoots, and corporate videos planned from script to final cut.",
+    summary: "SutraNex plans and produces videos that explain your business, product, or story. We start with the message and where the video will be shown, then handle the script, shoot plan, and edit around that purpose.",
+    bestFor: "Brands that need a company film, product video, testimonial, or launch video.",
+    deliverables: [
+      ["Concept and script", "Define the audience, key message, and call to action, then write the script and shot list."],
+      ["Shoot planning", "Plan locations, people on camera, product setup, and the shots needed for each format."],
+      ["Final delivery", "Deliver the edited video in the sizes and formats needed for your website, social channels, or ads."],
+    ],
+    answers: [
+      ["Where can the shoot happen?", "Shoot locations depend on the project. We agree the location, crew, and schedule while scoping the work."],
+      ["Can one shoot cover several videos?", "Yes. Planning the shot list in advance lets one shoot provide a main video plus shorter cuts for social media and ads."],
+    ],
+  },
+  {
+    id: "video-editing",
+    group: "video",
+    title: "Video Editing & Post-Production",
+    icon: Film,
+    description: "Editing, color grading, sound, subtitles, and captions for your raw footage.",
+    summary: "SutraNex edits raw footage into finished videos with a clear structure and pace. Post-production can include color correction, sound cleanup, music, subtitles, titles, and versions resized for different platforms.",
+    bestFor: "Creators, coaches, and businesses that record their own footage and need it edited consistently.",
+    deliverables: [
+      ["Story edit", "Select the strongest takes and structure the video so the main point arrives quickly."],
+      ["Color, sound, and graphics", "Balance color and audio, add music, titles, lower thirds, and branded elements."],
+      ["Captions and versions", "Add subtitles and export versions for landscape, square, and vertical formats."],
+    ],
+    answers: [
+      ["How should I send my footage?", "Share the original files through a cloud drive link. Original files keep more quality than footage sent through chat apps."],
+      ["Can you edit videos every month?", "Yes. A recurring editing plan can cover an agreed number of videos per month with a consistent style."],
+    ],
+  },
+  {
+    id: "motion-graphics",
+    group: "video",
+    title: "Motion Graphics",
+    icon: Shapes,
+    description: "Animated logos, kinetic typography, and branded graphics that move.",
+    summary: "Motion graphics use animated shapes, type, and illustration to make information easier to follow. SutraNex designs motion that fits your brand, from logo animations and intros to animated data and social posts.",
+    bestFor: "Brands that want recognizable intros, animated social posts, or information explained visually.",
+    deliverables: [
+      ["Style frames", "Design key frames that set the colors, type, and visual style before animation begins."],
+      ["Animation", "Animate logos, titles, icons, and transitions with timing that matches the voiceover or music."],
+      ["Brand motion kit", "Deliver reusable intros, outros, and lower thirds for future videos."],
+    ],
+    answers: [
+      ["What files do you need for a logo animation?", "A vector logo file, such as SVG, AI, or PDF, works best. We can rebuild a logo if only an image is available."],
+      ["Can motion graphics be used on a website?", "Yes. Animations can be exported as lightweight video or web-ready formats for use in hero sections and product pages."],
+    ],
+  },
+  {
+    id: "3d-animation",
+    group: "video",
+    title: "3D Product Animation",
+    icon: Rotate3d,
+    description: "Photorealistic 3D renders and animations that show products from every angle.",
+    summary: "3D product animation shows form, materials, and features in ways that can be hard to film. SutraNex models and animates products for launch videos, exploded views, and website visuals, using one asset across several formats.",
+    bestFor: "Product brands, manufacturers, and launches where the product is not yet available to film.",
+    deliverables: [
+      ["3D modeling and materials", "Build or prepare the product model with accurate materials, colors, and lighting."],
+      ["Animation and renders", "Animate rotations, exploded views, and feature highlights, plus still renders for listings."],
+      ["Web and ad formats", "Export the animation for ads and social media, and reuse the model on a 3D website where planned."],
+    ],
+    answers: [
+      ["Do I need a 3D model already?", "No. CAD files help, but we can model products from photos, dimensions, and reference images."],
+      ["Can the same model be used on my website?", "Yes. The model can be optimized for real-time display on a 3D website or product viewer."],
+    ],
+  },
+  {
+    id: "explainer-videos",
+    group: "video",
+    title: "Explainer Videos",
+    icon: Presentation,
+    description: "Short animated or live-action videos that explain a product or service clearly.",
+    summary: "An explainer video tells people what you do, how it works, and why it matters in a short format. SutraNex writes the script, records or sources the voiceover, and creates animation or screen recordings around the message.",
+    bestFor: "SaaS products, apps, and services that take a few sentences to understand.",
+    deliverables: [
+      ["Script and storyboard", "Write a short script and storyboard each scene before production begins."],
+      ["Voiceover and animation", "Produce the voiceover and animate the scenes, product screens, or illustrations."],
+      ["Website and sales use", "Deliver versions for your website, sales decks, onboarding, and social channels."],
+    ],
+    answers: [
+      ["How long should an explainer video be?", "Many explainers work well between 60 and 90 seconds. Shorter cuts can be made for ads and social posts."],
+      ["Can it be made in Hindi or other languages?", "Yes. Voiceover and subtitles can be produced in the languages your customers use."],
+    ],
+  },
+  {
+    id: "reels-shorts",
+    group: "video",
+    title: "Reels & Short-Form Content",
+    icon: Smartphone,
+    description: "Instagram Reels, YouTube Shorts, and vertical videos made for social feeds.",
+    summary: "Short-form video helps people discover your brand in social feeds. SutraNex plans content ideas, hooks, and formats, then edits vertical videos with captions, music, and branding for a consistent posting schedule.",
+    bestFor: "Businesses and personal brands that want to post regular video content on Instagram and YouTube.",
+    deliverables: [
+      ["Content plan", "Build a monthly calendar of ideas, hooks, and formats around your audience and offers."],
+      ["Vertical editing", "Edit fast-paced vertical videos with captions, music, transitions, and branded elements."],
+      ["Covers and captions", "Prepare thumbnails, cover frames, and post captions ready for publishing."],
+    ],
+    answers: [
+      ["How many reels should a business post?", "Consistency matters more than volume. Start with a number you can sustain each week, then adjust based on what performs."],
+      ["Can you film the reels as well?", "Filming can be included in the scope, or we can guide your team to record footage on a phone."],
+    ],
+  },
+  {
+    id: "video-ads",
+    group: "video",
+    title: "Video Ad Creatives",
+    icon: Megaphone,
+    description: "Performance-focused video ads for Meta, YouTube, and other paid channels.",
+    summary: "Video ad creatives are built to stop the scroll and lead to a measurable action. SutraNex produces ad variations with different hooks, offers, and formats so campaigns can test which creative brings better results.",
+    bestFor: "Businesses running paid campaigns that need fresh creative to test and scale.",
+    deliverables: [
+      ["Hook and angle testing", "Write several opening hooks and message angles for each offer."],
+      ["Ad variations", "Produce versions in the aspect ratios and lengths required by each ad platform."],
+      ["Creative reporting", "Review which creatives perform with your campaign data and plan the next round."],
+    ],
+    answers: [
+      ["Is ad spend included?", "No. Creative production is scoped separately from the media budget paid to the advertising platform."],
+      ["How many ad versions should we test?", "Testing a few distinct hooks or angles usually teaches more than many small variations of the same idea."],
+    ],
+  },
+  {
+    id: "youtube-management",
+    group: "video",
+    title: "YouTube Channel & Video SEO",
+    icon: MonitorPlay,
+    description: "Channel setup, thumbnails, titles, and video SEO for steady YouTube growth.",
+    summary: "SutraNex helps businesses grow on YouTube with channel setup, video SEO, and consistent publishing. We research topics people search for, then improve titles, descriptions, thumbnails, chapters, and playlists.",
+    bestFor: "Brands, educators, and experts who want YouTube to bring in viewers and inquiries over time.",
+    deliverables: [
+      ["Channel setup", "Set up channel branding, banner, about section, playlists, and links to your website."],
+      ["Video SEO", "Research topics and optimize titles, descriptions, tags, chapters, and captions."],
+      ["Thumbnails and publishing", "Design thumbnails and manage uploads on an agreed publishing schedule."],
+    ],
+    answers: [
+      ["Can you manage an existing channel?", "Yes. We review current videos and analytics first, then prioritize changes for new and older uploads."],
+      ["How long does YouTube growth take?", "Growth depends on topic, competition, and consistency. We track views, watch time, and inquiries to guide the plan."],
     ],
   },
 ];
