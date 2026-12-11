@@ -79,7 +79,7 @@ export function BrandLoader() {
             />
           </g>
         </svg>
-        <span className="animate-[brand-name_360ms_ease-out_640ms_both] text-2xl font-semibold tracking-[-.06em]">
+        <span className="animate-[brand-name_560ms_cubic-bezier(.22,1,.36,1)_600ms_both] text-2xl font-semibold tracking-[-.06em]">
           SutraNex<span className="text-acid">.</span>
         </span>
       </div>

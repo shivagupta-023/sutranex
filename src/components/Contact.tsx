@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { navigation, site } from "@/data/site";
-import { servicePath, services } from "@/data/services";
+import { serviceGroups, services } from "@/data/services";
 import { packages } from "@/data/packages";
 import { ProjectInquiry } from "./ProjectInquiry";
 import { Action, Eyebrow, Wordmark } from "./ui";
@@ -52,7 +52,7 @@ export function Footer({ home = true }: { home?: boolean }) {
           </nav>
           <nav aria-label="Services links" className="min-w-0 max-md:border-t max-md:border-white/12 max-md:pt-4">
             <p className="mb-2 text-sm font-semibold">Services</p>
-            <ul className="grid grid-cols-2 gap-x-4 md:block">{services.map(({ title, id }) => <li key={id}><Link className={footerLink} href={servicePath(id)} prefetch={false}>{title}</Link></li>)}</ul>
+            <ul className="grid grid-cols-2 gap-x-4 md:block">{serviceGroups.map(({ title, id }) => <li key={id}><Link className={footerLink} href={sectionHref(`services-${id}`)} prefetch={false}>{title}</Link></li>)}</ul>
           </nav>
           <div className="min-w-0">
             <p className="mb-2 text-sm font-semibold">Get in touch</p>

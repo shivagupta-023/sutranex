@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ServiceTabs } from "./ServiceTabs";
-import { serviceGroups, servicePath, services, type ServiceGroup } from "@/data/services";
+import { serviceGroups, servicePath, services, type Service, type ServiceGroup } from "@/data/services";
 import { Eyebrow } from "./ui";
 
 export const serviceAccents: Record<ServiceGroup, string> = {
@@ -52,30 +52,39 @@ export function Services() {
                   </a>
                 </div>
                 <ul className="grid gap-2 sm:grid-cols-2 lg:gap-3">
-                  {items.map(({ id, title, icon: Icon, description }) => (
-                    <li key={id} id={id} className="relative min-w-0 scroll-mt-32">
-                      {previousAnchors[id] && <span id={previousAnchors[id]} aria-hidden="true" className="absolute top-0" />}
-                      <Link
-                        href={servicePath(id)}
-                        prefetch={false}
-                        data-service-spotlight
-                        className="service-spotlight group relative isolate grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3.5 gap-y-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-4 transition-colors hover:border-white/30 focus-visible:outline-offset-[-3px] active:border-[var(--service-accent)] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-2 sm:p-5 lg:p-6"
-                      >
-                        <span className="col-start-1 row-span-2 row-start-1 grid size-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-[var(--service-accent)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:row-span-1 sm:mb-3 lg:size-11">
-                          <Icon aria-hidden="true" className="size-5" strokeWidth={1.65} />
-                        </span>
-                        <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 size-4 text-white/50 transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--service-accent)] sm:col-start-2" />
-                        <h4 className="col-start-2 row-start-1 text-base leading-snug font-semibold tracking-[-.025em] sm:col-span-2 sm:col-start-1 sm:row-start-2 lg:text-lg lg:tracking-[-.035em]">{title}</h4>
-                        <p className="col-span-2 col-start-2 text-[.8rem] leading-relaxed text-muted sm:col-start-1 sm:text-sm">{description}</p>
-                      </Link>
-                    </li>
-                  ))}
+                  {items.slice(0, 4).map((service) => <ServiceCard key={service.id} service={service} />)}
                 </ul>
+                {items.length > 4 && (
+                  <ul className="-mt-1 grid gap-2 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3 lg:gap-3">
+                    {items.slice(4).map((service) => <ServiceCard key={service.id} service={service} />)}
+                  </ul>
+                )}
               </section>
             );
           })}
         </ServiceTabs>
       </div>
     </section>
+  );
+}
+
+function ServiceCard({ service: { id, title, icon: Icon, description } }: { service: Service }) {
+  return (
+    <li id={id} className="relative min-w-0 scroll-mt-32">
+      {previousAnchors[id] && <span id={previousAnchors[id]} aria-hidden="true" className="absolute top-0" />}
+      <Link
+        href={servicePath(id)}
+        prefetch={false}
+        data-service-spotlight
+        className="service-spotlight group relative isolate grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3.5 gap-y-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-4 transition-colors hover:border-white/30 focus-visible:outline-offset-[-3px] active:border-[var(--service-accent)] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-y-2 sm:p-5 lg:p-6"
+      >
+        <span className="col-start-1 row-span-2 row-start-1 grid size-10 place-items-center rounded-xl border border-white/12 bg-white/5 text-[var(--service-accent)] transition-transform duration-300 group-hover:-translate-y-0.5 sm:row-span-1 sm:mb-3 lg:size-11">
+          <Icon aria-hidden="true" className="size-5" strokeWidth={1.65} />
+        </span>
+        <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 size-4 text-white/50 transition-[color,transform] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--service-accent)] sm:col-start-2" />
+        <h4 className="col-start-2 row-start-1 text-base leading-snug font-semibold tracking-[-.025em] sm:col-span-2 sm:col-start-1 sm:row-start-2 lg:text-lg lg:tracking-[-.035em]">{title}</h4>
+        <p className="col-span-2 col-start-2 text-[.8rem] leading-relaxed text-muted sm:col-start-1 sm:text-sm">{description}</p>
+      </Link>
+    </li>
   );
 }

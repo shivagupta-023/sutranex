@@ -1,24 +1,25 @@
 import { Minus, Plus } from "lucide-react";
 import { homeAnswers } from "@/data/packages";
 import type { Answer } from "@/data/services";
+import { FaqGroup } from "./FaqGroup";
 import { Eyebrow } from "./ui";
 
-export function QuestionList({ answers, name = "faq" }: { answers: readonly Answer[]; name?: string }) {
+export function QuestionList({ answers }: { answers: readonly Answer[] }) {
   return (
-    <div className="divide-y divide-white/12 border-y border-white/12">
+    <FaqGroup className="divide-y divide-white/12 border-y border-white/12">
       {answers.map(([question, answer], index) => (
-        <details key={question} name={name} open={index === 0} className="group">
+        <details key={question} open={index === 0} className="group">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 text-lg leading-snug font-semibold tracking-[-.025em] focus-visible:outline-offset-4 md:py-6 md:text-xl [&::-webkit-details-marker]:hidden">
             {question}
-            <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-white/20 text-acid transition-colors group-open:border-acid/50 group-open:bg-acid group-open:text-ink">
-              <Plus className="size-4 group-open:hidden" />
-              <Minus className="hidden size-4 group-open:block" />
+            <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-white/20 text-acid transition-[background-color,color,border-color,rotate] duration-300 group-[[open]:not([data-target=closed])]:rotate-180 group-[[open]:not([data-target=closed])]:border-acid/50 group-[[open]:not([data-target=closed])]:bg-acid group-[[open]:not([data-target=closed])]:text-ink">
+              <Plus className="size-4 group-[[open]:not([data-target=closed])]:hidden" />
+              <Minus className="hidden size-4 group-[[open]:not([data-target=closed])]:block" />
             </span>
           </summary>
-          <p className="-mt-1 max-w-[65ch] pr-11 pb-5 text-sm leading-relaxed text-muted md:pb-6 md:text-base">{answer}</p>
+          <p data-faq-answer className="-mt-1 max-w-[65ch] pr-11 pb-5 text-sm leading-relaxed text-muted md:pb-6 md:text-base">{answer}</p>
         </details>
       ))}
-    </div>
+    </FaqGroup>
   );
 }
 

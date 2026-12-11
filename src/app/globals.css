@@ -129,15 +129,17 @@ body { background: #08080a; color: #f5f4f0; }
   initial-value: 0;
 }
 
-[data-brand-intro] { animation: brand-backdrop-out 430ms ease-in-out 3320ms both; }
-[data-brand-intro] .brand-lockup { animation: brand-lockup-out 280ms ease-in-out 3000ms both; }
+[data-brand-intro] { animation: brand-backdrop-out 650ms cubic-bezier(.65, 0, .35, 1) 3320ms both; }
+[data-brand-intro] .brand-lockup { animation: brand-lockup-out 460ms cubic-bezier(.55, 0, .45, 1) 3000ms both; }
 [data-brand-intro][data-phase="drawing"],
 [data-brand-intro][data-phase="drawing"] .brand-lockup { animation: none; }
-[data-brand-intro][data-phase="exit"] { animation-delay: 320ms; }
-[data-brand-intro][data-phase="exit"] .brand-lockup { animation-delay: 0ms; }
-[data-brand-intro][data-phase="exit"] [data-brand-trace] { visibility: hidden; }
+[data-brand-intro][data-phase="exit"] { animation-delay: 380ms; }
+[data-brand-intro][data-phase="exit"] .brand-lockup { animation-delay: 120ms; }
+/* On exit the mark settles into its finished shape instead of disappearing. */
+[data-brand-intro][data-phase="exit"] [data-brand-trace] { animation: brand-settle 280ms ease-out both; }
 
-[data-brand-trace] { animation: brand-trace 1500ms linear 2 both; }
+[data-brand-intro] svg { animation: brand-mark-in 600ms cubic-bezier(.22, 1, .36, 1) both; }
+[data-brand-trace] { animation: brand-trace 1500ms 2 both; }
 [data-phase="drawing"] [data-brand-trace] { animation-iteration-count: infinite; }
 [data-brand-trace] path:not([data-brand-tip]) {
   stroke-dasharray: 1 1;
@@ -152,20 +154,30 @@ body { background: #08080a; color: #f5f4f0; }
 }
 
 @keyframes brand-trace {
-  from { --brand-trace-time: 0; opacity: 1; }
+  from { --brand-trace-time: 0; opacity: 1; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
   74.6667% { --brand-trace-time: 1120; opacity: 1; }
-  86% { --brand-trace-time: 1120; opacity: 1; animation-timing-function: ease-in-out; }
+  86% { --brand-trace-time: 1120; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
   to { --brand-trace-time: 1120; opacity: 0; }
 }
 
+@keyframes brand-settle {
+  from { --brand-trace-time: 1120; opacity: 0; }
+  to { --brand-trace-time: 1120; opacity: 1; }
+}
+
+@keyframes brand-mark-in {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @keyframes brand-lockup-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.96); }
 }
 
 @keyframes brand-name {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translateY(.5rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes brand-backdrop-out {
@@ -185,4 +197,35 @@ body { background: #08080a; color: #f5f4f0; }
 @keyframes panel-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+
+/* Service + project hero motion */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-core {
+  from { transform: translate(-50%, -50%) translateZ(50px) rotateX(10deg) rotateY(-18deg); }
+  to { transform: translate(-50%, -56%) translateZ(50px) rotateX(-8deg) rotateY(18deg); }
+}
+@keyframes orbit-chip {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+@keyframes orbit-sheen {
+  0%, 55% { transform: translateX(0); }
+  100% { transform: translateX(420%); }
+}
+@keyframes orbit-breathe {
+  from { opacity: .1; transform: scale(.92); }
+  to { opacity: .22; transform: scale(1.06); }
+}
+@keyframes orbit-spark {
+  0%, 100% { opacity: 0; transform: translateY(6px) scale(.6); }
+  50% { opacity: .8; transform: translateY(-8px) scale(1); }
+}
+@keyframes project-reveal {
+  from { clip-path: inset(18% 12% 18% 12% round 2rem); opacity: 0; }
+  to { clip-path: inset(0 0 0 0 round 1rem); opacity: 1; }
+}
+@keyframes project-drift {
+  from { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+  to { transform: scale(1.14) translate3d(1.5%, 1%, 0); }
 }

@@ -21,24 +21,32 @@ export function resourceUrl(path: string) {
 export const organizationId = resourceUrl("/#organization");
 export const websiteId = resourceUrl("/#website");
 
-export function pageMetadata({ title, description, path, image = socialImage }: {
+type SocialImage = { path: string; alt: string; width?: number; height?: number };
+
+/**
+ * Per-page metadata. Pass `image: false` to let a colocated `opengraph-image` file supply the image:
+ * an explicit `images` key (even empty) would override it.
+ */
+export function pageMetadata({ title, description, path, image = socialImage, keywords }: {
   title: string;
   description: string;
   path: string;
-  image?: { path: string; alt: string; width?: number; height?: number };
+  image?: SocialImage | false;
+  keywords?: string[];
 }): Metadata {
   const home = path === "/";
   const displayTitle = home ? title : `${title} | ${site.name}`;
   const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(image.path);
-  const images = imageUrl ? [{ url: imageUrl, alt: image.alt, width: image.width, height: image.height }] : undefined;
+  const imageUrl = image ? absoluteUrl(image.path) : undefined;
+  const images = image && imageUrl ? [{ url: imageUrl, alt: image.alt, width: image.width, height: image.height }] : undefined;
 
   return {
     title: home ? { absolute: title } : title,
     description,
-    alternates: url ? { canonical: url } : undefined,
-    openGraph: { type: "website", siteName: site.name, title: displayTitle, description, url, images },
-    twitter: { card: "summary_large_image", title: displayTitle, description, images },
+    ...(keywords && { keywords }),
+    alternates: { ...(url && { canonical: url }), types: { "text/plain": [{ url: "/llms.txt", title: "SutraNex for AI assistants" }] } },
+    openGraph: { type: "website", siteName: site.name, locale: "en_IN", title: displayTitle, description, url, ...(image && { images }) },
+    twitter: { card: "summary_large_image", title: displayTitle, description, ...(image && { images }) },
   };
 }
 

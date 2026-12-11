@@ -67,7 +67,7 @@ export const homeAnswers: readonly Answer[] = [
   ["How long does a website project take?", "The timeline depends on the number of pages, how ready your content is, and the features involved. We share a schedule with clear milestones when we agree the scope."],
   ["Can you redesign my existing website?", "Yes. We review your current site, keep the pages and content that work, improve the design and structure, and plan redirects where URLs change."],
   ["Will my website work well on mobile?", "Yes. Every site is designed and tested for phones, tablets, and desktops so layouts, forms, and navigation work on each screen size."],
-  ["Do you also make videos and reels?", "Yes. SutraNex offers video production, editing, motion graphics, 3D product animation, explainer videos, reels, video ads, and YouTube channel support."],
+  ["Do you also make videos and reels?", "Yes. SutraNex offers video production, editing, motion graphics, 3D product animation, explainer videos, reels, and video ads."],
   ["Do you provide support after launch?", "Yes. We can agree ongoing support for updates, fixes, content changes, and improvements after your website or application goes live."],
   ["How are SEO, AEO, and GEO different?", "SEO improves search discovery and indexing. AEO makes it easier to find direct answers to specific questions. GEO improves the clarity and evidence behind information that AI-assisted search may draw on."],
 ];

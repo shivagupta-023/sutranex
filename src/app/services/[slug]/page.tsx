@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ChevronRight } from "lucide-react";
 import { Animation } from "@/components/Animation";
 import { Footer } from "@/components/Contact";
 import { QuestionList } from "@/components/Faq";
-import { HeroKnot } from "@/components/HeroKnot";
 import { Navbar } from "@/components/Navbar";
 import { serviceAccents } from "@/components/Services";
+import { ServiceOrbit } from "@/components/ServiceOrbit";
 import { StructuredData } from "@/components/StructuredData";
 import { Action, Eyebrow } from "@/components/ui";
 import { packages } from "@/data/packages";
-import { serviceGroups, servicePath, services, type Service } from "@/data/services";
+import { serviceGroups, servicePath, services } from "@/data/services";
 import { inquiryPath } from "@/data/site";
 import { breadcrumbData, organizationId, pageMetadata, resourceUrl, websiteId } from "@/lib/seo";
 
@@ -33,40 +32,15 @@ async function getService(params: PageProps["params"]) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const service = await getService(params);
+  const group = serviceGroups.find(({ id }) => id === service.group)!;
+  const included = service.deliverables.map(([title]) => title.toLowerCase()).join(", ");
   return pageMetadata({
-    title: service.title,
-    description: `SutraNex ${service.title} services. ${service.description}`,
+    title: `${service.title} Services`,
+    description: `${service.description} SutraNex covers ${included}. ${service.bestFor}`,
     path: servicePath(service.id),
+    image: false,
+    keywords: [service.title, `${service.title} services`, `${service.title} company`, group.title, ...service.deliverables.map(([title]) => title), "SutraNex"],
   });
-}
-
-function ServiceArt({ service }: { service: Service }) {
-  const Icon = service.icon;
-  const showKnot = service.id === "3d-websites";
-
-  return (
-    <div data-hero-enter aria-hidden="true" className="relative isolate row-start-3 grid aspect-[1.85] max-h-[31rem] place-items-center overflow-hidden rounded-[1.35rem] md:aspect-[1.65] lg:row-auto lg:aspect-[1.22] lg:rounded-[2rem] border border-white/12 bg-[#111017]">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-linear-gradient(0deg,transparent_0_35px,#ffffff09_35px_36px),repeating-linear-gradient(90deg,transparent_0_35px,#ffffff09_35px_36px)] [mask-image:radial-gradient(ellipse,#000,transparent_79%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,var(--service-accent),transparent_62%)] opacity-15" />
-      <div className="absolute aspect-square w-[57%] rounded-full border border-white/18" />
-      <div className="absolute aspect-square w-[72%] rounded-full border border-dashed border-white/14" />
-      {showKnot ? (
-        <div className="pointer-events-none absolute top-[1%] left-1/2 aspect-square h-[98%] -translate-x-1/2">
-          <HeroKnot />
-          <Image src="/images/hero.webp" alt="" fill sizes="(min-width: 1024px) 42vw, 60vw" preload className="object-contain mix-blend-screen transition-opacity duration-300 peer-data-[ready=true]:opacity-0 [mask-image:radial-gradient(ellipse_at_center,black_48%,transparent_71%)]" />
-        </div>
-      ) : (
-        <div className="service-art-object relative grid aspect-square w-[29%] min-w-[5.5rem] place-items-center lg:size-[36%] lg:min-w-[6.5rem] text-[var(--service-accent)]">
-          <div className="absolute inset-[10%] -translate-x-[16%] translate-y-[17%] rotate-[-16deg] rounded-[24%] border border-current/15 bg-current/5" />
-          <div className="absolute inset-[6%] translate-x-[15%] -translate-y-[14%] rotate-[14deg] rounded-[24%] border border-current/22 bg-current/7" />
-          <div className="absolute inset-0 rounded-[26%] border border-current/35 bg-[#171425]/88 shadow-[inset_0_1px_0_#ffffff22,0_25px_55px_#08080a80] backdrop-blur-md" />
-          <Icon className="relative size-[47%] stroke-[1.3]" />
-        </div>
-      )}
-      <span className="absolute top-[18%] left-[20%] size-2 rounded-full bg-[var(--service-accent)] shadow-[0_0_15px_var(--service-accent)]" />
-      <span className="absolute right-[17%] bottom-[19%] size-1.5 rotate-45 bg-white/45" />
-    </div>
-  );
 }
 
 export default async function ServicePage({ params }: PageProps) {
@@ -88,10 +62,12 @@ export default async function ServicePage({ params }: PageProps) {
               "@type": "WebPage",
               "@id": `${url}#webpage`,
               url,
-              name: service.title,
+              name: `${service.title} Services`,
               description: service.summary,
               isPartOf: { "@id": websiteId },
+              about: { "@id": `${url}#service` },
               mainEntity: { "@id": `${url}#service` },
+              speakable: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
             },
             {
               "@type": "Service",
@@ -99,8 +75,31 @@ export default async function ServicePage({ params }: PageProps) {
               url,
               name: service.title,
               serviceType: service.title,
+              category: group.title,
               description: service.summary,
               provider: { "@id": organizationId },
+              audience: { "@type": "Audience", audienceType: service.bestFor },
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: `${service.title} deliverables`,
+                itemListElement: service.deliverables.map(([name, description]) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name, description },
+                })),
+              },
+              isRelatedTo: related.map(({ id, title }) => ({ "@type": "Service", name: title, url: resourceUrl(servicePath(id)) })),
+              ...(matchingPackages.length > 0 && {
+                offers: matchingPackages.map((plan) => ({ "@type": "Offer", name: plan.title, description: plan.description, url: resourceUrl(`/#package-${plan.id}`) })),
+              }),
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: service.answers.map(([question, answer]) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
             },
           ],
         }} />
@@ -124,8 +123,8 @@ export default async function ServicePage({ params }: PageProps) {
             <div className="grid gap-4 lg:grid-cols-[1.04fr_.96fr] lg:items-center lg:gap-14">
               <div className="contents lg:block lg:min-w-0">
                 <div data-hero-enter className="row-start-1 text-[var(--service-accent)] lg:mb-5"><Eyebrow>{group.title}</Eyebrow></div>
-                <h1 data-hero-enter className="row-start-2 text-[clamp(2.35rem,10vw,3.85rem)] lg:text-[clamp(2.6rem,6vw,6.25rem)] leading-[.95] font-[650] tracking-[-.065em] text-balance">{service.title}<span aria-hidden="true" className="text-[var(--service-accent)]">.</span></h1>
-                <p data-hero-enter className="row-start-4 max-w-[53ch] text-sm leading-relaxed text-muted md:text-lg lg:mt-6">{service.summary}</p>
+                <h1 data-hero-enter data-speakable className="row-start-2 text-[clamp(2.35rem,10vw,3.85rem)] lg:text-[clamp(2.6rem,6vw,6.25rem)] leading-[.95] font-[650] tracking-[-.065em] text-balance">{service.title}<span aria-hidden="true" className="text-[var(--service-accent)]">.</span></h1>
+                <p data-hero-enter data-speakable className="row-start-4 max-w-[53ch] text-sm leading-relaxed text-muted md:text-lg lg:mt-6">{service.summary}</p>
                 <div data-hero-enter className="row-start-5 flex flex-wrap items-center gap-4 max-md:[&>a:first-child]:w-full max-md:[&>a:first-child]:justify-between lg:mt-7">
                   <Action href={inquiryPath("service", service.id)} solid>Discuss this service</Action>
                   <Link href="/#services" className="hidden min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-white md:inline-flex">
@@ -133,7 +132,7 @@ export default async function ServicePage({ params }: PageProps) {
                   </Link>
                 </div>
               </div>
-              <ServiceArt service={service} />
+              <div className="row-start-3 lg:row-auto"><ServiceOrbit service={service} /></div>
             </div>
           </div>
         </section>
@@ -142,7 +141,8 @@ export default async function ServicePage({ params }: PageProps) {
           <div className="shell grid gap-7 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
             <div data-reveal>
               <h2 className="text-[clamp(2.25rem,4.8vw,5rem)] leading-[.98] font-[650] tracking-[-.065em]">What we deliver.</h2>
-              <p className="mt-5 text-sm font-semibold text-[#543c98]">Best suited for</p>
+              <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-black/70 md:text-base">SutraNex {service.title.toLowerCase()} includes {service.deliverables.map(([title]) => title.toLowerCase()).join(", ").replace(/, ([^,]*)$/, ", and $1")}.</p>
+              <p className="mt-6 text-sm font-semibold text-[#543c98]">Best suited for</p>
               <p className="mt-1.5 max-w-[35ch] text-sm leading-relaxed text-black/70 md:text-base">{service.bestFor}</p>
               {matchingPackages.length > 0 && (
                 <ul aria-label="Related packages" className="mt-5 flex flex-wrap gap-2">
@@ -169,7 +169,7 @@ export default async function ServicePage({ params }: PageProps) {
 
         <section className="bg-[#121019] py-13 md:py-24">
           <div className="shell grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
-            <h2 data-reveal className="max-w-[13ch] text-[clamp(2.15rem,4.4vw,4.5rem)] leading-none font-[640] tracking-[-.06em]">Common questions.</h2>
+            <h2 data-reveal className="max-w-[13ch] text-[clamp(2.15rem,4.4vw,4.5rem)] leading-none font-[640] tracking-[-.06em] lg:sticky lg:top-[calc(var(--header-height)+2.5rem)] lg:self-start">Common questions.</h2>
             <QuestionList answers={service.answers} />
           </div>
         </section>
